@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>WayV — Surf the wave.</title>
+  <title>WayV — Your computer. Your way.</title>
   <meta name="description" content="WayV is an independent technology company making computers feel more personal.">
-  <meta name="theme-color" content="#06162c">
-  <meta property="og:title" content="WayV — Surf the wave.">
+  <meta name="theme-color" content="#03050b">
+  <meta property="og:title" content="WayV — Your computer. Your way.">
   <meta property="og:description" content="WayV is an independent technology company making computers feel more personal.">
   <meta property="og:url" content="https://wayvstore.com/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://wayvstore.com/assets/images/aurora.webp">
+  <meta property="og:image" content="https://wayvstore.com/assets/images/notebook.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://wayvstore.com/">
   <link rel="icon" href="/favicon.svg">
-  <link rel="preload" href="/assets/images/aurora.webp" media="(min-aspect-ratio: 3/4)" as="image" fetchpriority="high">
+  <link rel="preload" href="/assets/images/notebook.webp" as="image" fetchpriority="high">
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/inter.css">
-  <link rel="stylesheet" href="/style.css?v=2">
+  <link rel="stylesheet" href="/style.css?v=3">
   <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/home.css">
   <link rel="stylesheet" href="/transition.css">
   <script src="/transition.js" defer></script>
-  <script type="module" src="/site.js?v=2"></script>
-  <noscript><style>button,.gallery,.switch{display:none!important}.actions .contactBtn{display:flex}</style></noscript>
+  <script type="module" src="/site.js?v=3"></script>
+  <noscript><style>button,.palette,.switch{display:none!important}.actions .contactBtn{display:flex}</style></noscript>
 </head>
 <body data-page="home" id="top">
   <a href="#content" class="skip" data-t="skip">Skip to content</a>
@@ -41,41 +42,82 @@
     </div>
   </header>
   <main id="content" tabindex="-1">
-    <section id="home">
-      <div class="landscapes" aria-hidden="true">
-        <div class="scene active"><picture><source media="(max-aspect-ratio: 3/4)" srcset="/assets/images/portrait.webp"><img src="/assets/images/aurora.webp" fetchpriority="high" alt=""></picture></div>
-        <div class="scene"><img src="/assets/images/alpine.webp" fetchpriority="low" alt=""></div>
-        <div class="scene"><img src="/assets/images/ripple.webp" fetchpriority="low" alt=""></div>
-      </div>
-      <div class="hero-text">
-        <h1 data-t="hero">Surf the wave.</h1>
-        <p data-t="intro">WayV is an independent technology company making computers feel more personal.</p>
-        <button class="watch"><i class="play"></i><span data-t="film">Watch the film</span></button>
-      </div>
-      <div class="hero-base">
-        <button id="sound" aria-pressed="false"><span class="bars glass"><b></b><b></b><b></b><b></b><b></b></span><span class="sound-text" data-t="soundOff">Sound off</span></button>
-        <a class="explore" href="#discover"><span data-t="scroll">Scroll to explore</span><i class="chevron"></i></a>
-        <div class="gallery" dir="ltr">
-          <span class="index" aria-live="polite"><span>01</span><b></b>03</span>
-          <button class="circle glass" id="prev" data-label="previous" aria-label="Previous landscape"><i class="prev"></i></button>
-          <button class="circle glass" id="next" data-label="next" aria-label="Next landscape"><i class="next"></i></button>
+    <section id="home" aria-labelledby="headline">
+      <div class="opening">
+        <div class="statement">
+          <h1 id="headline"><span data-t="first">Your computer.</span> <span data-t="last">Your way.</span></h1>
+          <p data-t="intro">WayV is an independent technology company making computers feel more personal.</p>
+          <div class="destinations">
+            <a class="jump" href="/aurora/"><bdi>WaveOS Aurora</bdi><i class="next"></i></a>
+            <a class="vision-link" href="/vision/"><span data-t="vision">Our vision</span><i class="next"></i></a>
+          </div>
         </div>
+        <figure class="showcase">
+          <div class="hardware" dir="ltr">
+            <img class="notebook" src="/assets/images/notebook.webp" width="1586" height="992" fetchpriority="high" alt="WaveOS Aurora">
+            <div class="projection" aria-hidden="true">
+              <div class="desktop">
+                <img class="paper" src="/assets/images/glow.webp" alt="">
+                <img class="paper" src="/assets/images/ember.webp" fetchpriority="low" alt="">
+                <img class="paper" src="/assets/images/glacier.webp" fetchpriority="low" alt="">
+                <div class="system-bar">
+                  <div><img src="/assets/images/wayv-mark.svg" alt="">Aurora</div>
+                  <div>9:41</div>
+                  <div><i class="wifi"></i><i class="volume"></i><i class="charge"></i></div>
+                </div>
+                <div class="dock">
+                  <img src="/assets/desktop/files.svg" alt="">
+                  <img src="/assets/desktop/nebula.svg" alt="">
+                  <img src="/assets/desktop/lens.svg" alt="">
+                  <img src="/assets/desktop/notes.svg" alt="">
+                  <img src="/assets/desktop/paint.svg" alt="">
+                  <img src="/assets/desktop/clock.svg" alt="">
+                  <img src="/assets/desktop/settings.svg" alt="">
+                  <img src="/assets/desktop/trash.svg" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <div class="palette" role="group" data-label="wallpaper" aria-label="Wallpaper" dir="ltr">
+              <button data-paper="glow" aria-pressed="true" aria-label="Glow" title="Glow"><img alt="" src="/assets/images/glow.webp"></button>
+              <button data-paper="ember" aria-pressed="false" aria-label="Ember" title="Ember"><img alt="" src="/assets/images/ember.webp" fetchpriority="low"></button>
+              <button data-paper="glacier" aria-pressed="false" aria-label="Glacier" title="Glacier"><img alt="" src="/assets/images/glacier.webp" fetchpriority="low"></button>
+            </div>
+            <button class="inspect" aria-haspopup="dialog"><i class="expand"></i><span data-t="concept">Interface concept</span></button>
+          </figcaption>
+        </figure>
       </div>
+      <a href="#discover" class="down"><i></i><span data-t="scroll">Scroll to explore</span></a>
     </section>
-    <section id="discover" class="still">
-      <img src="/assets/images/ripple.webp" alt="" class="water">
+    <section id="discover" class="studio">
+      <img class="far" src="/assets/images/studio.webp" width="1860" height="846" alt="" loading="lazy">
       <div class="copy">
         <h2 data-t="ideaTitle">Start with the person.</h2>
+        <p data-t="ideaBody">At WayV, designers and engineers work on the same question. How can a computer adapt to your habits, instead of asking you to change them?</p>
         <a class="jump" href="/vision/"><span data-t="vision">Our vision</span><i class="next"></i></a>
       </div>
     </section>
-    <section class="tease">
-      <img class="far" loading="lazy" src="/assets/images/tide.webp" alt="">
+    <section class="projects" aria-labelledby="development">
       <div class="copy">
-        <span class="eyebrow" data-t="development">In development</span>
-        <h2 dir="ltr"><a href="/aurora/">WaveOS <em>Aurora</em> <i class="next"></i></a></h2>
+        <h2 data-t="development" id="development">In development</h2>
+        <ul dir="ltr">
+          <li><a href="/aurora/">WaveOS Aurora<i class="next"></i></a></li>
+          <li>Wave</li>
+          <li>Orion</li>
+          <li>Astra</li>
+          <li>Nebula</li>
+        </ul>
+        <a class="jump" href="/contact/"><span data-t="contact">Get in touch</span><i class="external"></i></a>
       </div>
     </section>
+    <dialog id="concept" aria-labelledby="conceptTitle">
+      <div class="head">
+        <h2 id="conceptTitle"><bdi>WaveOS Aurora</bdi> · <span data-t="concept">Interface concept</span></h2>
+        <button class="circle close" aria-label="Close" data-label="close"><i class="x"></i></button>
+      </div>
+      <div class="detail" dir="ltr" aria-hidden="true"></div>
+    </dialog>
   </main>
   <footer>
     <a href="/" class="brand"><img src="/assets/images/wayv-mark.svg" alt="WayV" width="40" height="23"></a>
@@ -104,19 +146,6 @@
       <a href="https://unsplash.com/photos/6ArTTluciuA">Ripple — Matt Hardy</a>
       <a href="https://unsplash.com/photos/JSv9uK-9ZUg">Coast — Thomas Marban</a>
       <a href="https://unsplash.com/photos/apOITC06BMs">Alpine — Daniel Gomez</a>
-    </div>
-  </dialog>
-  <audio id="music" src="/assets/wayv.m4a" preload="none" loop></audio>
-  <dialog id="film" aria-label="WayV" dir="ltr">
-    <div class="reel" aria-hidden="true"></div>
-    <div id="caption" aria-live="polite" dir="auto"></div>
-    <button class="circle glass close" data-label="close" aria-label="Close"><i class="x"></i></button>
-    <div class="transport">
-      <button id="toggle" data-label="pause" aria-label="Pause"><i class="pause"></i></button>
-      <output id="time">0:00</output>
-      <input type="range" id="position" min="0" max="32" step="0.05" value="0" aria-label="Playback position" data-label="seek">
-      <span>0:32</span>
-      <button id="mute" data-label="soundOff" aria-label="Sound off"><i class="vol"></i></button>
     </div>
   </dialog>
 </body>

@@ -1,5 +1,3 @@
-import { initFilm } from './film.js'
-
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => Array.from(document.querySelectorAll(selector))
 const root = document.documentElement
@@ -106,7 +104,7 @@ const dialogs = all('dialog')
 dialogs.forEach((dialog) => {
   dialog.querySelector('.close').onclick = () => dialog.close()
   dialog.addEventListener('click', (e) => {
-    if (e.target === dialog && dialog.id !== 'film') {
+    if (e.target === dialog) {
       const rect = dialog.getBoundingClientRect()
       if (
         e.clientX < rect.left ||
@@ -137,7 +135,7 @@ async function changeLanguage(code, explicit = false) {
   const request = ++langReq
   let result
   try {
-    const response = await fetch('/assets/lang/' + code + '.json')
+    const response = await fetch('/assets/lang/' + code + '.json?v=3')
     if (!response.ok) throw Error('Translation unavailable')
     result = await response.json()
   } catch {
@@ -164,7 +162,7 @@ async function changeLanguage(code, explicit = false) {
   document.title =
     'WayV — ' +
     {
-      home: words.hero,
+      home: [words.first, words.last].join(' '),
       vision: words.vision,
       aurora: 'WaveOS Aurora',
       contact: words.contact,
@@ -237,36 +235,30 @@ document.addEventListener('click', (e) => {
 })
 const hero = $('#home'),
   header = $('header')
-const scenes = all('.scene')
-let scene = 0
-function landscape(delta) {
-  scene = (scene + scenes.length + delta) % scenes.length
-  scenes.forEach((el, i) => el.classList.toggle('active', scene === i))
-  $('.index span').textContent = String(scene + 1).padStart(2, '0')
-  $('.index b').style.setProperty('--position', 100 * scene + '%')
-}
 if (hero) {
-  $('#prev').onclick = () => landscape(-1)
-  $('#next').onclick = () => landscape(1)
-  let swipe
-  hero.addEventListener(
-    'touchstart',
-    (e) => {
-      swipe =
-        e.touches.length === 1 && !e.target.closest('a,button') && e.touches[0].clientX > 24
-          ? e.touches[0]
-          : null
-    },
-    { passive: true },
-  )
-  hero.addEventListener('touchend', (e) => {
-    if (!swipe) return
-    const dx = e.changedTouches[0].clientX - swipe.clientX
-    if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(e.changedTouches[0].clientY - swipe.clientY))
-      landscape(dx > 0 ? -1 : 1)
-    swipe = null
-  })
+  const product = $('.hardware')
+  const concept = $('#concept')
+  const picker = $('.palette')
+  // Reuse the same OS artwork for the undistorted, enlarged view.
+  $('.detail').append($('.desktop').cloneNode(true))
+  concept.append(picker.cloneNode(true))
+  $('.inspect').onclick = () => concept.showModal()
+  product.style.setProperty('--fit', product.offsetWidth / 1586)
+  new ResizeObserver(([{ contentRect }]) => {
+    product.style.setProperty('--fit', contentRect.width / 1586)
+  }).observe(product)
+  const swatches = all('button[data-paper]')
+  for (const swatch of swatches) {
+    swatch.onclick = () => {
+      const active = swatch.dataset.paper
+      document.body.dataset.wall = active
+      for (const option of swatches) {
+        option.setAttribute('aria-pressed', option.dataset.paper === active)
+      }
+    }
+  }
 }
+
 if ($('.screen')) $('.screen').onclick = () => $('#view').showModal()
 all('[data-theme]').forEach(
   (button) =>
@@ -312,7 +304,7 @@ const reveal = new IntersectionObserver(
   { rootMargin: '0px 0px -7% 0px' },
 )
 all('.copy').forEach((el) => reveal.observe(el))
-const flows = all('.still,.idea-art,.tease,.portrait,.personal')
+const flows = all('.studio,.idea-art,.tease,.portrait,.personal')
 const stage = $('.stage'),
   story = $('#story'),
   storyText = $('.words p')
@@ -330,10 +322,7 @@ function scrollFrame() {
       ? clamp((h * 0.65 - story.getBoundingClientRect().top) / (story.offsetHeight - h * 0.06))
       : 1
   header.classList.toggle('pinned', y > 40)
-  if (hero && depth < 1) {
-    hero.style.setProperty('--drift', -depth * 60 + 'px')
-    hero.style.setProperty('--alpha', 1 - clamp(depth * 1.9))
-  }
+  if (hero) hero.style.setProperty('--depth', depth)
   flows.forEach((el, i) => {
     const b = boxes[i]
     if (reduced || (b.top < h && b.bottom > 0))
@@ -360,21 +349,17 @@ function resize() {
   if (hero) fitHero()
   scrollFrame()
 }
-// Preserve the one-line lockup where possible, with two lines for longer scripts.
+// Keep each half of the slogan together, allowing long translations to wrap.
 function fitHero() {
-  const heading = $('h1')
+  const heading = $('#headline')
   heading.style.fontSize = ''
-  heading.style.width = 'max-content'
-  heading.style.maxWidth = 'none'
-  const width = heading.getBoundingClientRect().width
-  const ratio = (innerWidth * (innerWidth < 700 ? 0.89 : 0.82)) / width
+  const width = heading.clientWidth
+  heading.classList.add('measuring')
+  const longest = Math.max(...all('#headline span').map((line) => line.offsetWidth))
   const size = parseFloat(getComputedStyle(heading).fontSize)
-  heading.style.width = ''
-  heading.style.maxWidth = ''
-  if (ratio < 1) heading.style.fontSize = Math.max(size * 0.68, Math.floor(size * ratio)) + 'px'
-  const block = $('.hero-text')
-  if (block.offsetHeight > hero.offsetHeight - 176) {
-    heading.style.fontSize = Math.max(24, Math.min(size * 0.68, innerHeight * 0.06)) + 'px'
+  heading.classList.remove('measuring')
+  if (longest > width) {
+    heading.style.fontSize = Math.max(size * 0.68, (width - 1) * size / longest) + 'px'
   }
 }
 function setMotion() {
@@ -409,7 +394,6 @@ const chosen =
   navigator.languages.map(resolveLanguage).find(Boolean) ||
   'en'
 changeLanguage(chosen)
-if (hero) initFilm({ text, setLabel, reduced: () => reduced })
 
 // Refresh preferences when a previous document is restored from the browser cache.
 window.addEventListener('pageshow', (e) => {

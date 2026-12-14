@@ -31,9 +31,6 @@
 [dir='rtl'] .jump i {
   rotate: 180deg;
 }
-.still {
-  min-height: 86svh;
-}
 .portrait,
 .personal,
 .tease {
@@ -445,7 +442,6 @@ body.night header:not(.pinned) .contactBtn {
   }
 }
 @media (max-width: 700px) {
-  .still,
   .tease,
   .personal {
     min-height: 75svh;
