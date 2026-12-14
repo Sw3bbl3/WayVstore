@@ -31,5 +31,9 @@
   "first": "你的電腦。",
   "last": "你的方式。",
   "concept": "介面概念設計",
-  "wallpaper": "桌布"
+  "wallpaper": "桌布",
+  "cookies": "Cookie 偏好設定",
+  "cookieAsk": "我們可以使用 Cookie 記住你的語言和動畫設定嗎？",
+  "accept": "接受",
+  "decline": "拒絕"
 }

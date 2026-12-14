@@ -31,5 +31,9 @@
   "first": "Il tuo computer.",
   "last": "A modo tuo.",
   "concept": "Proposta di interfaccia",
-  "wallpaper": "Sfondo"
+  "wallpaper": "Sfondo",
+  "cookies": "Preferenze sui cookie",
+  "cookieAsk": "Possiamo usare i cookie per ricordare la lingua che hai scelto e le impostazioni delle animazioni?",
+  "accept": "Accetta",
+  "decline": "Rifiuta"
 }

@@ -31,5 +31,9 @@
   "first": "Din computer.",
   "last": "På din måde.",
   "concept": "Koncept for brugerfladen",
-  "wallpaper": "Skrivebordsbaggrund"
+  "wallpaper": "Skrivebordsbaggrund",
+  "cookies": "Cookieindstillinger",
+  "cookieAsk": "Må vi bruge cookies til at huske dit sprog og dine indstillinger for animationer?",
+  "accept": "Acceptér",
+  "decline": "Afvis"
 }

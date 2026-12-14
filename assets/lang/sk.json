@@ -31,5 +31,9 @@
   "first": "Váš počítač.",
   "last": "Podľa vás.",
   "concept": "Návrh rozhrania",
-  "wallpaper": "Tapeta"
+  "wallpaper": "Tapeta",
+  "cookies": "Nastavenia súborov cookie",
+  "cookieAsk": "Môžeme si pomocou súborov cookie zapamätať váš jazyk a nastavenia animácií?",
+  "accept": "Prijať",
+  "decline": "Odmietnuť"
 }

@@ -31,5 +31,9 @@
   "first": "Jūsu dators.",
   "last": "Pēc jūsu prāta.",
   "concept": "Saskarnes koncepcija",
-  "wallpaper": "Fona attēls"
+  "wallpaper": "Fona attēls",
+  "cookies": "Sīkfailu iestatījumi",
+  "cookieAsk": "Vai drīkstam izmantot sīkfailus, lai atcerētos jūsu izvēlēto valodu un animāciju iestatījumus?",
+  "accept": "Piekrītu",
+  "decline": "Nepiekrītu"
 }

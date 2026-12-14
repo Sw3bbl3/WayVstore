@@ -1,18 +1,8 @@
+import { readPreferences, writePreferences, requestedMotion } from './preferences.js'
+
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => Array.from(document.querySelectorAll(selector))
 const root = document.documentElement
-const get = (key) => {
-  try {
-    return localStorage.getItem(key)
-  } catch {
-    return null
-  }
-}
-const save = (key, value) => {
-  try {
-    localStorage.setItem(key, value)
-  } catch {}
-}
 const preference = matchMedia('(prefers-reduced-motion: reduce)')
 let reduced = preference.matches
 const localeNames = {
@@ -146,7 +136,8 @@ async function changeLanguage(code, explicit = false) {
   locale = code
   words = result
   if (explicit) {
-    save('wayv.language', code)
+    chosenLanguage = code
+    saveDisplaySettings()
     const url = new URL(location.href)
     if (url.searchParams.has('lang')) {
       url.searchParams.set('lang', code)
@@ -220,7 +211,7 @@ function menu(open) {
   root.classList.toggle('open', open)
   $('.menu').setAttribute('aria-expanded', open)
   setLabel($('.menu'), open ? 'close' : 'menu')
-  $('main').inert = $('footer').inert = open
+  $('main').inert = $('footer').inert = notice.inert = open
 }
 $('.menu').onclick = () => menu(!root.classList.contains('open'))
 all('header a').forEach((a) => a.addEventListener('click', () => menu(false)))
@@ -362,9 +353,74 @@ function fitHero() {
     heading.style.fontSize = Math.max(size * 0.68, (width - 1) * size / longest) + 'px'
   }
 }
+const notice = $('#cookieNotice')
+const settings = $('#cookieSettings')
+const accept = $('#accept')
+const decline = $('#decline')
+const initialLanguage = resolveLanguage(new URLSearchParams(location.search).get('lang'))
+const internalLinks = all('a[href^="/"]').map((link) => [link, link.getAttribute('href')])
+let chosenLanguage = initialLanguage
+let motion = requestedMotion()
+let reopened = false
+
+// Carry only explicit display choices between our pages if storage is off.
+function updateLinks() {
+  const saved = readPreferences()
+  for (const [link, original] of internalLinks) {
+    const url = new URL(original, location.origin)
+    if (url.origin !== location.origin) continue
+    if (chosenLanguage && chosenLanguage !== saved.language) url.searchParams.set('lang', chosenLanguage)
+    if (motion !== 'system' && motion !== saved.motion) url.searchParams.set('motion', motion)
+    link.setAttribute('href', url.pathname + url.search + url.hash)
+  }
+}
+
+function saveDisplaySettings() {
+  if (readPreferences().accepted) writePreferences(true, locale, motion)
+  updateLinks()
+}
+
+function showConsent(open, manual = false) {
+  const { accepted } = readPreferences()
+  if (accepted === undefined) {
+    accept.removeAttribute('aria-pressed')
+    decline.removeAttribute('aria-pressed')
+  } else {
+    accept.setAttribute('aria-pressed', accepted)
+    decline.setAttribute('aria-pressed', !accepted)
+  }
+  notice.hidden = !open
+  settings.setAttribute('aria-expanded', open)
+  if (open && manual) {
+    reopened = true
+    const current = accepted ? accept : decline
+    current.focus({ preventScroll: true })
+  } else if (!open) {
+    if (reopened) settings.focus({ preventScroll: true })
+    reopened = false
+  }
+}
+function chooseConsent(accepted) {
+  if (!accepted && readPreferences().accepted) chosenLanguage = locale
+  writePreferences(accepted, locale, motion)
+  // Retire the two values saved by the previous version. Never use them to infer consent.
+  try {
+    localStorage.removeItem('wayv.language')
+    localStorage.removeItem('wayv.motion')
+  } catch {}
+  updateLinks()
+  showConsent(false)
+}
+settings.onclick = () => showConsent(true, true)
+accept.onclick = () => chooseConsent(true)
+decline.onclick = () => chooseConsent(false)
+$('#cookieNotice .dismiss').onclick = () => showConsent(false)
+notice.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') showConsent(false)
+})
+
 function setMotion() {
-  const saved = get('wayv.motion')
-  reduced = saved ? saved === 'reduced' : preference.matches
+  reduced = motion === 'system' ? preference.matches : motion === 'reduced'
   root.classList.toggle('reduced', reduced)
   root.classList.toggle('motion-ok', !reduced)
   const button = $('#motion')
@@ -373,7 +429,13 @@ function setMotion() {
   scrollFrame()
 }
 $('#motion').onclick = () => {
-  save('wayv.motion', reduced ? 'full' : 'reduced')
+  motion = reduced ? 'full' : 'reduced'
+  saveDisplaySettings()
+  const url = new URL(location.href)
+  if (url.searchParams.has('motion')) {
+    url.searchParams.set('motion', motion)
+    history.replaceState(null, '', url)
+  }
   setMotion()
 }
 preference.addEventListener('change', setMotion)
@@ -389,17 +451,27 @@ window.addEventListener(
 setMotion()
 document.fonts.ready.then(resize)
 const chosen =
-  resolveLanguage(new URLSearchParams(location.search).get('lang')) ||
-  resolveLanguage(get('wayv.language')) ||
+  initialLanguage ||
+  resolveLanguage(readPreferences().language) ||
   navigator.languages.map(resolveLanguage).find(Boolean) ||
   'en'
-changeLanguage(chosen)
+updateLinks()
+changeLanguage(chosen).finally(() => showConsent(readPreferences().accepted === undefined))
 
 // Refresh preferences when a previous document is restored from the browser cache.
 window.addEventListener('pageshow', (e) => {
   if (!e.persisted) return
   menu(false)
-  setMotion()
-  const current = resolveLanguage(get('wayv.language'))
-  if (current && current !== locale) changeLanguage(current)
+  const saved = readPreferences()
+  showConsent(saved.accepted === undefined)
+  if (saved.accepted) {
+    motion = requestedMotion()
+    setMotion()
+    const current = resolveLanguage(saved.language)
+    if (current && current !== locale) {
+      chosenLanguage = current
+      changeLanguage(current)
+    }
+  }
+  updateLinks()
 })

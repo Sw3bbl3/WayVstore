@@ -524,3 +524,41 @@ figcaption {
   #concept .head { margin: 0 0 4px; }
   #concept .palette { margin-top: 3px; }
 }
+
+/* Leave space for the first-visit question without covering the wallpaper controls. */
+@media (min-width: 901px) and (min-aspect-ratio: 4/5) {
+  body:has(#cookieNotice:not([hidden])) #home { padding-block: var(--nav) 136px; }
+  body:has(#cookieNotice:not([hidden])) .hardware {
+    width: clamp(85%, calc((100svh - var(--nav) - 205px) * 1.58), 110%);
+    left: -2%;
+    margin-inline: auto;
+  }
+  body:has(#cookieNotice:not([hidden])) figcaption { margin-top: 12px; }
+}
+@media (max-width: 1260px) {
+  body:has(#cookieNotice:not([hidden])) .down { display: none; }
+}
+@media (max-width: 680px), (max-width: 900px) and (max-aspect-ratio: 6/5), (max-aspect-ratio: 4/5) {
+  body:has(#cookieNotice:not([hidden])) #home {
+    padding-block: calc(var(--nav) + 12px) 144px;
+  }
+  body:has(#cookieNotice:not([hidden])) .statement p { margin-block: 15px 18px; }
+  body:has(#cookieNotice:not([hidden])) .opening { gap: clamp(14px, 2.3svh, 30px); }
+  body:has(#cookieNotice:not([hidden])) .showcase { width: min(96%, 54svh, 670px); }
+  body:has(#cookieNotice:not([hidden])) figcaption { margin-top: 9px; }
+}
+@media (max-width: 740px) {
+  body:has(#cookieNotice:not([hidden])) #home { padding-bottom: 192px; }
+}
+@media (max-width: 540px) and (max-height: 760px) {
+  body:has(#cookieNotice:not([hidden])) #home { padding-block: 76px 165px; }
+  body:has(#cookieNotice:not([hidden])) #headline { font-size: clamp(36px, 10.6vw, 45px); }
+  body:has(#cookieNotice:not([hidden])) .statement p {
+    margin-block: 10px 13px;
+    font-size: 14.5px;
+    line-height: 1.36;
+  }
+  body:has(#cookieNotice:not([hidden])) .showcase { width: min(93%, 39svh); }
+  body:has(#cookieNotice:not([hidden])) figcaption { margin-top: 3px; padding: 0; }
+  body:has(#cookieNotice:not([hidden])) .opening { gap: 11px; }
+}

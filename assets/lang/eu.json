@@ -31,5 +31,9 @@
   "first": "Zure ordenagailua.",
   "last": "Zure erara.",
   "concept": "Interfazearen kontzeptua",
-  "wallpaper": "Horma-papera"
+  "wallpaper": "Horma-papera",
+  "cookies": "Cookieen hobespenak",
+  "cookieAsk": "Cookieak erabil ditzakegu zure hizkuntza eta animazioen ezarpenak gogoratzeko?",
+  "accept": "Onartu",
+  "decline": "Baztertu"
 }

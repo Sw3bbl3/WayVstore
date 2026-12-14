@@ -31,5 +31,9 @@
   "first": "Dein Computer.",
   "last": "Auf deine Art.",
   "concept": "Entwurf der Benutzeroberfläche",
-  "wallpaper": "Hintergrundbild"
+  "wallpaper": "Hintergrundbild",
+  "cookies": "Cookie-Einstellungen",
+  "cookieAsk": "Dürfen wir Cookies verwenden, um uns deine Sprach- und Animationseinstellungen zu merken?",
+  "accept": "Akzeptieren",
+  "decline": "Ablehnen"
 }

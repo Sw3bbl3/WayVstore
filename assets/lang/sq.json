@@ -31,5 +31,9 @@
   "first": "Kompjuteri yt.",
   "last": "Sipas mënyrës sate.",
   "concept": "Koncepti i ndërfaqes",
-  "wallpaper": "Imazhi i sfondit"
+  "wallpaper": "Imazhi i sfondit",
+  "cookies": "Preferencat për kukit",
+  "cookieAsk": "A mund të përdorim kukit për të ruajtur gjuhën që zgjodhët dhe cilësimet e animacioneve?",
+  "accept": "Pranoj",
+  "decline": "Refuzoj"
 }

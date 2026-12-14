@@ -16,11 +16,11 @@
   <link rel="icon" href="/favicon.svg">
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/inter.css">
-  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/style.css?v=4">
   <link rel="stylesheet" href="/pages.css">
   <link rel="stylesheet" href="/transition.css">
-  <script src="/transition.js" defer></script>
-  <script type="module" src="/site.js?v=3"></script>
+  <script type="module" src="/transition.js?v=4"></script>
+  <script type="module" src="/site.js?v=4"></script>
   <noscript><style>button,.palette,.switch{display:none!important}.actions .contactBtn{display:flex}</style></noscript>
 </head>
 <body data-page="vision" id="top">
@@ -74,10 +74,24 @@
     <small dir="ltr">© 2026 WayV</small>
     <a href="/privacy/" hreflang="en" data-t="privacy">Privacy</a>
     <a href="/terms/" hreflang="en" data-t="terms">Terms</a>
+    <button id="cookieSettings" aria-controls="cookieNotice" aria-expanded="false" data-t="cookies">Cookie preferences</button>
     <button id="creditsBtn" data-t="credits">Credits</button>
     <button id="motion" data-t="reduce">Reduce motion</button>
     <a href="#top" class="back"><span data-t="back">Back to top</span><i class="up"></i></a>
   </footer>
+  <section id="cookieNotice" hidden aria-labelledby="cookieTitle" aria-describedby="cookieAsk">
+    <div class="cookie-panel">
+      <div class="cookie-copy">
+        <h2 id="cookieTitle"><i aria-hidden="true"></i><span data-t="cookies">Cookie preferences</span></h2>
+        <p id="cookieAsk"><span data-t="cookieAsk">May we use cookies to remember your language and motion settings?</span> <a href="/privacy/#cookies" hreflang="en" data-t="privacy">Privacy</a></p>
+      </div>
+      <div class="cookie-options">
+        <button id="decline" data-t="decline">Decline</button>
+        <button id="accept" data-t="accept">Accept</button>
+      </div>
+      <button class="dismiss" aria-label="Close" data-label="close"><i class="x"></i></button>
+    </div>
+  </section>
   <dialog id="languages" aria-labelledby="langTitle">
     <div class="head"><h2 id="langTitle" data-t="language">Language</h2><button class="circle close" aria-label="Close" data-label="close"><i class="x"></i></button></div>
     <label class="search"><i></i><input type="search" id="query" autocomplete="off" data-label="find" aria-label="Find a language" placeholder="Find a language"></label>

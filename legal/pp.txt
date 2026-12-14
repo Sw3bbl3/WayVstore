@@ -24,12 +24,12 @@ Usage Data: Pages visited, time spent on the site, and interaction logs (e.g., c
 
 Location Data: Approximate location derived from your IP address (we do not collect precise GPS coordinates unless explicitly requested by an app feature and consented to by you).
 
-C. Cookies and Tracking Technologies
-We use cookies to ensure our website functions correctly.
+C. Cookies and website preferences
+WayV stores your choice in one first-party cookie on this website. If you decline, the cookie contains only that decision. If you accept, it also remembers your language and animation preferences. Closing the prompt without choosing leaves your existing choice unchanged.
 
-Essential Cookies: Necessary for the site to work (e.g., security, load balancing).
+The cookie lasts up to 180 days from your last saved change. You can change your decision at any time using Cookie preferences in the footer. Choosing Decline removes the saved preferences and replaces them with your refusal.
 
-Analytics: We may use third-party tools to understand aggregate usage patterns. You can manage your cookie preferences through your browser settings.
+You can still choose a language and reduce motion without accepting. In that case, links within this website may carry those settings in the URL while you browse. WayV uses no advertising or analytics cookies on this website.
 
 2. How We Use Your Data
 We use your personal data for specific, lawful reasons:

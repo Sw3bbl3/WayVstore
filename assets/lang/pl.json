@@ -31,5 +31,9 @@
   "first": "Twój komputer.",
   "last": "Po Twojemu.",
   "concept": "Koncepcja interfejsu",
-  "wallpaper": "Tapeta"
+  "wallpaper": "Tapeta",
+  "cookies": "Ustawienia plików cookie",
+  "cookieAsk": "Czy możemy używać plików cookie, aby zapamiętać Twój język i ustawienia animacji?",
+  "accept": "Akceptuję",
+  "decline": "Odrzucam"
 }

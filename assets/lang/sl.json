@@ -31,5 +31,9 @@
   "first": "Vaš računalnik.",
   "last": "Po vaše.",
   "concept": "Idejna zasnova vmesnika",
-  "wallpaper": "Slika za ozadje"
+  "wallpaper": "Slika za ozadje",
+  "cookies": "Nastavitve piškotkov",
+  "cookieAsk": "Ali lahko s piškotki shranimo vašo izbiro jezika in nastavitve animacij?",
+  "accept": "Sprejmi",
+  "decline": "Zavrni"
 }

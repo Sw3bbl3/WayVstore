@@ -1,3 +1,5 @@
+import { requestedMotion } from './preferences.js'
+
 // Keep navigation native. Browsers with cross-document transitions capture both
 // pages; older browsers only reveal the destination after it has arrived.
 ;(() => {
@@ -5,10 +7,9 @@
   const preference = matchMedia('(prefers-reduced-motion: reduce)')
   const motionOff = () => {
     if (root.classList.contains('reduced')) return true
-    try {
-      const saved = localStorage.getItem('wayv.motion')
-      if (saved) return saved === 'reduced'
-    } catch {}
+    if (root.classList.contains('motion-ok')) return false
+    const motion = requestedMotion()
+    if (motion !== 'system') return motion === 'reduced'
     return preference.matches
   }
   const route = (path) =>

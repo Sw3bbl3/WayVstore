@@ -31,5 +31,9 @@
   "first": "Senin bilgisayarın.",
   "last": "Senin tarzın.",
   "concept": "Arayüz taslağı",
-  "wallpaper": "Duvar kâğıdı"
+  "wallpaper": "Duvar kâğıdı",
+  "cookies": "Çerez tercihleri",
+  "cookieAsk": "Dil ve animasyon ayarlarınızı hatırlamak için çerez kullanabilir miyiz?",
+  "accept": "Kabul et",
+  "decline": "Reddet"
 }

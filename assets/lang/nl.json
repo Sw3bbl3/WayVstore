@@ -31,5 +31,9 @@
   "first": "Jouw computer.",
   "last": "Op jouw manier.",
   "concept": "Ontwerpvoorstel voor de interface",
-  "wallpaper": "Achtergrondafbeelding"
+  "wallpaper": "Achtergrondafbeelding",
+  "cookies": "Cookievoorkeuren",
+  "cookieAsk": "Mogen we cookies gebruiken om je taalkeuze en animatie-instellingen te onthouden?",
+  "accept": "Accepteren",
+  "decline": "Weigeren"
 }

@@ -31,5 +31,9 @@
   "first": "Seu computador.",
   "last": "Do seu jeito.",
   "concept": "Conceito de interface",
-  "wallpaper": "Papel de parede"
+  "wallpaper": "Papel de parede",
+  "cookies": "Preferências de cookies",
+  "cookieAsk": "Podemos usar cookies para lembrar seu idioma e suas preferências de animação?",
+  "accept": "Aceitar",
+  "decline": "Recusar"
 }

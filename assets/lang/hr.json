@@ -31,5 +31,9 @@
   "first": "Vaše računalo.",
   "last": "Na vaš način.",
   "concept": "Idejno rješenje sučelja",
-  "wallpaper": "Pozadinska slika"
+  "wallpaper": "Pozadinska slika",
+  "cookies": "Postavke kolačića",
+  "cookieAsk": "Smijemo li upotrebljavati kolačiće za pamćenje vašeg jezika i postavki animacija?",
+  "accept": "Prihvati",
+  "decline": "Odbij"
 }

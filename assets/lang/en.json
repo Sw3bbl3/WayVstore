@@ -31,5 +31,9 @@
   "first": "Your computer.",
   "last": "Your way.",
   "concept": "Interface concept",
-  "wallpaper": "Wallpaper"
+  "wallpaper": "Wallpaper",
+  "cookies": "Cookie preferences",
+  "cookieAsk": "May we use cookies to remember your language and motion settings?",
+  "accept": "Accept",
+  "decline": "Decline"
 }

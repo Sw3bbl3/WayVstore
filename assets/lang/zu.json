@@ -31,5 +31,9 @@
   "first": "Ikhompyutha yakho.",
   "last": "Ngendlela yakho.",
   "concept": "Umqondo womklamo wesixhumi esibonakalayo",
-  "wallpaper": "Isithombe sangemuva"
+  "wallpaper": "Isithombe sangemuva",
+  "cookies": "Izilungiselelo zamakhukhi",
+  "cookieAsk": "Singawasebenzisa yini amakhukhi ukuze sikhumbule ulimi olukhethile nezilungiselelo zakho zokugqwayiza?",
+  "accept": "Yamukela",
+  "decline": "Yenqaba"
 }

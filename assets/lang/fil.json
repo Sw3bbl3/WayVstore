@@ -31,5 +31,9 @@
   "first": "Computer mo.",
   "last": "Paraan mo.",
   "concept": "Konsepto ng interface",
-  "wallpaper": "Wallpaper"
+  "wallpaper": "Wallpaper",
+  "cookies": "Mga kagustuhan sa cookie",
+  "cookieAsk": "Puwede ba kaming gumamit ng cookies para matandaan ang pinili mong wika at mga setting ng animation?",
+  "accept": "Tanggapin",
+  "decline": "Tanggihan"
 }

@@ -16,11 +16,11 @@
   <link rel="icon" href="/favicon.svg">
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/inter.css">
-  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/style.css?v=4">
   <link rel="stylesheet" href="/pages.css">
   <link rel="stylesheet" href="/transition.css">
-  <script src="/transition.js" defer></script>
-  <script type="module" src="/site.js?v=3"></script>
+  <script type="module" src="/transition.js?v=4"></script>
+  <script type="module" src="/site.js?v=4"></script>
   <noscript><style>button,.palette,.switch{display:none!important}.actions .contactBtn{display:flex}</style></noscript>
 </head>
 <body data-page="privacy" id="top">
@@ -71,10 +71,10 @@
 <p>Device &amp; Connection Data: IP address, browser type, operating system (e.g., iOS, Android, WaveOS), and device identifiers.</p>
 <p>Usage Data: Pages visited, time spent on the site, and interaction logs (e.g., crash reports).</p>
 <p>Location Data: Approximate location derived from your IP address (we do not collect precise GPS coordinates unless explicitly requested by an app feature and consented to by you).</p>
-<h3>C. Cookies and Tracking Technologies</h3>
-<p>We use cookies to ensure our website functions correctly.</p>
-<p>Essential Cookies: Necessary for the site to work (e.g., security, load balancing).</p>
-<p>Analytics: We may use third-party tools to understand aggregate usage patterns. You can manage your cookie preferences through your browser settings.</p>
+<h3 id="cookies">C. Cookies and website preferences</h3>
+<p>WayV stores your choice in one first-party cookie on this website. If you decline, the cookie contains only that decision. If you accept, it also remembers your language and animation preferences. Closing the prompt without choosing leaves your existing choice unchanged.</p>
+<p>The cookie lasts up to 180 days from your last saved change. You can change your decision at any time using Cookie preferences in the footer. Choosing Decline removes the saved preferences and replaces them with your refusal.</p>
+<p>You can still choose a language and reduce motion without accepting. In that case, links within this website may carry those settings in the URL while you browse. WayV uses no advertising or analytics cookies on this website.</p>
 <h2 id="section-2">2. How We Use Your Data</h2>
 <p>We use your personal data for specific, lawful reasons:</p>
 <p>To Provide Our Services: Delivering the content, software, and functionality of WayV products.</p>
@@ -135,10 +135,24 @@
     <small dir="ltr">© 2026 WayV</small>
     <a href="/privacy/" hreflang="en" data-t="privacy">Privacy</a>
     <a href="/terms/" hreflang="en" data-t="terms">Terms</a>
+    <button id="cookieSettings" aria-controls="cookieNotice" aria-expanded="false" data-t="cookies">Cookie preferences</button>
     <button id="creditsBtn" data-t="credits">Credits</button>
     <button id="motion" data-t="reduce">Reduce motion</button>
     <a href="#top" class="back"><span data-t="back">Back to top</span><i class="up"></i></a>
   </footer>
+  <section id="cookieNotice" hidden aria-labelledby="cookieTitle" aria-describedby="cookieAsk">
+    <div class="cookie-panel">
+      <div class="cookie-copy">
+        <h2 id="cookieTitle"><i aria-hidden="true"></i><span data-t="cookies">Cookie preferences</span></h2>
+        <p id="cookieAsk"><span data-t="cookieAsk">May we use cookies to remember your language and motion settings?</span> <a href="/privacy/#cookies" hreflang="en" data-t="privacy">Privacy</a></p>
+      </div>
+      <div class="cookie-options">
+        <button id="decline" data-t="decline">Decline</button>
+        <button id="accept" data-t="accept">Accept</button>
+      </div>
+      <button class="dismiss" aria-label="Close" data-label="close"><i class="x"></i></button>
+    </div>
+  </section>
   <dialog id="languages" aria-labelledby="langTitle">
     <div class="head"><h2 id="langTitle" data-t="language">Language</h2><button class="circle close" aria-label="Close" data-label="close"><i class="x"></i></button></div>
     <label class="search"><i></i><input type="search" id="query" autocomplete="off" data-label="find" aria-label="Find a language" placeholder="Find a language"></label>

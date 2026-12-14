@@ -31,5 +31,9 @@
   "first": "Tölvan þín.",
   "last": "Á þinn hátt.",
   "concept": "Hugmynd að viðmóti",
-  "wallpaper": "Bakgrunnsmynd"
+  "wallpaper": "Bakgrunnsmynd",
+  "cookies": "Stillingar fyrir vafrakökur",
+  "cookieAsk": "Megum við nota vafrakökur til að muna tungumálavalið þitt og stillingar fyrir hreyfingar?",
+  "accept": "Samþykkja",
+  "decline": "Hafna"
 }

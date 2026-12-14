@@ -31,5 +31,9 @@
   "first": "Sinu arvuti.",
   "last": "Sinu moodi.",
   "concept": "Kasutajaliidese kavand",
-  "wallpaper": "Taustapilt"
+  "wallpaper": "Taustapilt",
+  "cookies": "Küpsiste eelistused",
+  "cookieAsk": "Kas võime kasutada küpsiseid, et jätta meelde sinu keelevalik ja animatsioonide seaded?",
+  "accept": "Nõustun",
+  "decline": "Keeldun"
 }

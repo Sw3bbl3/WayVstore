@@ -31,5 +31,9 @@
   "first": "Sizning kompyuteringiz.",
   "last": "O‘z uslubingizda.",
   "concept": "Interfeysning dastlabki loyihasi",
-  "wallpaper": "Fon rasmi"
+  "wallpaper": "Fon rasmi",
+  "cookies": "Cookie fayllari sozlamalari",
+  "cookieAsk": "Siz tanlagan til va animatsiya sozlamalarini eslab qolish uchun cookie fayllaridan foydalanishimiz mumkinmi?",
+  "accept": "Qabul qilish",
+  "decline": "Rad etish"
 }

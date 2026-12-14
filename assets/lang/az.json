@@ -31,5 +31,9 @@
   "first": "Sizin kompüteriniz.",
   "last": "Sizin tərziniz.",
   "concept": "İnterfeys konsepsiyası",
-  "wallpaper": "Fon şəkli"
+  "wallpaper": "Fon şəkli",
+  "cookies": "Kuki seçimləri",
+  "cookieAsk": "Dil və animasiya seçimlərinizi yadda saxlamaq üçün kukilərdən istifadə edə bilərikmi?",
+  "accept": "Qəbul et",
+  "decline": "İmtina et"
 }

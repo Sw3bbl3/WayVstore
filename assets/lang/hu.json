@@ -31,5 +31,9 @@
   "first": "A te géped.",
   "last": "A te stílusod.",
   "concept": "Felületterv",
-  "wallpaper": "Háttérkép"
+  "wallpaper": "Háttérkép",
+  "cookies": "Sütibeállítások",
+  "cookieAsk": "Használhatunk sütiket a nyelvi és animációs beállításaid megjegyzéséhez?",
+  "accept": "Elfogadom",
+  "decline": "Elutasítom"
 }

@@ -31,5 +31,9 @@
   "first": "Din datamaskin.",
   "last": "På din måte.",
   "concept": "Konsept for brukergrensesnittet",
-  "wallpaper": "Bakgrunnsbilde"
+  "wallpaper": "Bakgrunnsbilde",
+  "cookies": "Innstillinger for informasjonskapsler",
+  "cookieAsk": "Kan vi bruke informasjonskapsler for å huske språkvalget ditt og innstillingene for animasjoner?",
+  "accept": "Godta",
+  "decline": "Avslå"
 }

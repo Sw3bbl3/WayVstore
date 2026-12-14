@@ -31,5 +31,9 @@
   "first": "Sinun tietokoneesi.",
   "last": "Sinun tavallasi.",
   "concept": "Käyttöliittymän luonnos",
-  "wallpaper": "Taustakuva"
+  "wallpaper": "Taustakuva",
+  "cookies": "Evästeasetukset",
+  "cookieAsk": "Saammeko käyttää evästeitä kielivalintasi ja animaatioasetustesi muistamiseen?",
+  "accept": "Hyväksy",
+  "decline": "Hylkää"
 }

@@ -31,5 +31,9 @@
   "first": "Máy tính của bạn.",
   "last": "Theo cách của bạn.",
   "concept": "Ý tưởng giao diện",
-  "wallpaper": "Hình nền"
+  "wallpaper": "Hình nền",
+  "cookies": "Tùy chọn cookie",
+  "cookieAsk": "Chúng tôi có thể dùng cookie để ghi nhớ ngôn ngữ và cài đặt hiệu ứng chuyển động của bạn không?",
+  "accept": "Chấp nhận",
+  "decline": "Từ chối"
 }

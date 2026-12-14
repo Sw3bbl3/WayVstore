@@ -31,5 +31,9 @@
   "first": "Do ríomhaire féin.",
   "last": "Ar do bhealach féin.",
   "concept": "Coincheap an chomhéadain",
-  "wallpaper": "Cúlbhrat"
+  "wallpaper": "Cúlbhrat",
+  "cookies": "Sainroghanna fianán",
+  "cookieAsk": "An féidir linn fianáin a úsáid chun do rogha teanga agus do shocruithe beochana a choinneáil i gcuimhne?",
+  "accept": "Glac leis",
+  "decline": "Diúltaigh"
 }

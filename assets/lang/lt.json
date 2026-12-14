@@ -31,5 +31,9 @@
   "first": "Jūsų kompiuteris.",
   "last": "Pagal jus.",
   "concept": "Sąsajos koncepcija",
-  "wallpaper": "Fono paveikslėlis"
+  "wallpaper": "Fono paveikslėlis",
+  "cookies": "Slapukų nuostatos",
+  "cookieAsk": "Ar galime naudoti slapukus, kad įsimintume jūsų pasirinktą kalbą ir animacijos nuostatas?",
+  "accept": "Sutinku",
+  "decline": "Nesutinku"
 }

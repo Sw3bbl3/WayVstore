@@ -31,5 +31,9 @@
   "first": "나의 컴퓨터.",
   "last": "나만의 방식으로.",
   "concept": "인터페이스 콘셉트",
-  "wallpaper": "배경화면"
+  "wallpaper": "배경화면",
+  "cookies": "쿠키 설정",
+  "cookieAsk": "선택하신 언어와 애니메이션 설정을 기억하기 위해 쿠키를 사용해도 될까요?",
+  "accept": "동의",
+  "decline": "거부"
 }

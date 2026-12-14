@@ -31,5 +31,9 @@
   "first": "El teu ordinador.",
   "last": "A la teva manera.",
   "concept": "Concepte d’interfície",
-  "wallpaper": "Fons de pantalla"
+  "wallpaper": "Fons de pantalla",
+  "cookies": "Preferències de galetes",
+  "cookieAsk": "Podem fer servir galetes per recordar la teva llengua i la configuració de les animacions?",
+  "accept": "Accepta",
+  "decline": "Rebutja"
 }

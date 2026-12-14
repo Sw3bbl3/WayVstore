@@ -31,5 +31,9 @@
   "first": "あなたのパソコン。",
   "last": "あなたらしく。",
   "concept": "インターフェースの構想",
-  "wallpaper": "壁紙"
+  "wallpaper": "壁紙",
+  "cookies": "Cookie の設定",
+  "cookieAsk": "言語とアニメーションの設定を保存するために、Cookie を使用してもよろしいですか？",
+  "accept": "許可する",
+  "decline": "許可しない"
 }

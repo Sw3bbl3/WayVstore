@@ -31,5 +31,9 @@
   "first": "Calculatorul tău.",
   "last": "În stilul tău.",
   "concept": "Concept de interfață",
-  "wallpaper": "Imagine de fundal"
+  "wallpaper": "Imagine de fundal",
+  "cookies": "Preferințe pentru cookie-uri",
+  "cookieAsk": "Putem folosi cookie-uri pentru a reține limba aleasă și setările pentru animații?",
+  "accept": "Accept",
+  "decline": "Refuz"
 }

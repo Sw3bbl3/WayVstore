@@ -31,5 +31,9 @@
   "first": "Din dator.",
   "last": "På ditt sätt.",
   "concept": "Gränssnittskoncept",
-  "wallpaper": "Bakgrundsbild"
+  "wallpaper": "Bakgrundsbild",
+  "cookies": "Inställningar för kakor",
+  "cookieAsk": "Får vi använda kakor för att komma ihåg ditt språkval och dina inställningar för animationer?",
+  "accept": "Godkänn",
+  "decline": "Avböj"
 }

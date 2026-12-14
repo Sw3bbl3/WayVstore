@@ -31,5 +31,9 @@
   "first": "Komputer Anda.",
   "last": "Cara Anda.",
   "concept": "Konsep antarmuka",
-  "wallpaper": "Gambar latar"
+  "wallpaper": "Gambar latar",
+  "cookies": "Preferensi cookie",
+  "cookieAsk": "Bolehkah kami menggunakan cookie untuk mengingat pilihan bahasa dan pengaturan animasi Anda?",
+  "accept": "Terima",
+  "decline": "Tolak"
 }
