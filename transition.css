@@ -1,0 +1,137 @@
+/* Two complementary moving shorelines, in viewport units. The middle
+   100–125 of the 230-unit mask is the only curved part of each wipe. */
+@view-transition {
+  navigation: auto;
+}
+:root {
+  --wayv-ebb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 230' preserveAspectRatio='none'%3E%3Cpath d='M0 119C24 119 27 104 52 104S80 118 100 112V0H0Z'/%3E%3C/svg%3E");
+  --wayv-flow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 230' preserveAspectRatio='none'%3E%3Cpath d='M0 118C22 122 33 110 54 110S82 121 100 104V230H0Z'/%3E%3C/svg%3E");
+  --wayv-swell: cubic-bezier(0.54, 0.08, 0.32, 1);
+  --wayv-logo: clamp(76px, 9vw, 136px);
+}
+html::view-transition {
+  pointer-events: none;
+}
+html::view-transition-group(root) {
+  /* Invert the black brand SVG and the backdrop together, leaving both
+     captured pages (children of this group) in their original colours. */
+  background-image:
+    linear-gradient(white, white), url('/assets/images/wayv-mark.svg'),
+    radial-gradient(ellipse at 36% 105%, #daaa89, #f4dfc2 42%, #fcf6eb 88%);
+  background-size:
+    cover,
+    var(--wayv-logo) auto,
+    cover;
+  background-repeat: no-repeat;
+  background-blend-mode: difference, normal, normal;
+  animation: wayv-rise 620ms ease-in-out both;
+}
+html::view-transition-image-pair(root) {
+  isolation: isolate;
+  filter: drop-shadow(0 0 1.5px #d6f6ff) drop-shadow(0 0 12px #76d2ff88);
+}
+html::view-transition-old(root),
+html::view-transition-new(root) {
+  mix-blend-mode: normal;
+  mask-repeat: no-repeat;
+  mask-size: 100% 230%;
+  mask-position: 0 0;
+  animation: wayv-sweep 390ms var(--wayv-swell) both;
+}
+html::view-transition-old(root) {
+  mask-image: var(--wayv-ebb);
+}
+html::view-transition-new(root) {
+  mask-image: var(--wayv-flow);
+  animation-delay: 230ms;
+}
+@keyframes wayv-sweep {
+  from {
+    mask-position: 0 0%;
+  }
+  to {
+    mask-position: 0 100%;
+  }
+}
+@keyframes wayv-rise {
+  from {
+    background-position:
+      center,
+      50% calc(50% + 25px),
+      center;
+  }
+  to {
+    background-position:
+      center,
+      50% calc(50% - 25px),
+      center;
+  }
+}
+
+/* Arrival-only fallback. The resting state is transparent, even if a
+   stylesheet or a script interrupts the animation. */
+.wayv-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 36% 105%, #255576, #0b203d 42%, #030914 88%);
+  -webkit-mask: var(--wayv-ebb) 0 0 / 100% 230% no-repeat;
+  mask: var(--wayv-ebb) 0 0 / 100% 230% no-repeat;
+  animation: wayv-lift 465ms var(--wayv-swell) both;
+}
+.wayv-reveal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/images/wayv-mark.svg') center / var(--wayv-logo) auto no-repeat;
+  filter: brightness(0) invert(1);
+  animation: wayv-drift 320ms ease-out both;
+}
+@keyframes wayv-drift {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(-15px);
+  }
+}
+@keyframes wayv-lift {
+  from {
+    opacity: 1;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  to {
+    opacity: 0;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+}
+html.reduced .wayv-reveal {
+  display: none;
+}
+html.reduced::view-transition-group(root),
+html.reduced::view-transition-old(root),
+html.reduced::view-transition-new(root) {
+  animation: none;
+  mask-image: none;
+}
+html.reduced::view-transition-old(root) {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-ok) .wayv-reveal {
+    display: none;
+  }
+  html:not(.motion-ok)::view-transition-group(root),
+  html:not(.motion-ok)::view-transition-old(root),
+  html:not(.motion-ok)::view-transition-new(root) {
+    animation: none;
+    mask-image: none;
+  }
+  html:not(.motion-ok)::view-transition-old(root) {
+    opacity: 0;
+  }
+}

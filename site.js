@@ -1,4 +1,3 @@
-import { startAurora } from './sky.js'
 import { initFilm } from './film.js'
 
 const $ = (selector) => document.querySelector(selector)
@@ -138,7 +137,7 @@ async function changeLanguage(code, explicit = false) {
   const request = ++langReq
   let result
   try {
-    const response = await fetch('assets/lang/' + code + '.json')
+    const response = await fetch('/assets/lang/' + code + '.json')
     if (!response.ok) throw Error('Translation unavailable')
     result = await response.json()
   } catch {
@@ -162,7 +161,16 @@ async function changeLanguage(code, explicit = false) {
   )
   root.lang = code === 'fr' ? 'fr-CA' : code === 'pt' ? 'pt-BR' : code
   root.dir = ['ar', 'fa', 'he', 'ur'].includes(code) ? 'rtl' : 'ltr'
-  document.title = 'WayV — ' + words.hero
+  document.title =
+    'WayV — ' +
+    {
+      home: words.hero,
+      vision: words.vision,
+      aurora: 'WaveOS Aurora',
+      contact: words.contact,
+      terms: words.terms,
+      privacy: words.privacy,
+    }[document.body.dataset.page]
   $('.locale span').textContent = code.split('-')[0].toUpperCase()
   all('[data-t]').forEach((el) => (el.textContent = text(el.dataset.t)))
   all('[data-label]').forEach((el) => setLabel(el, el.dataset.label))
@@ -236,67 +244,63 @@ function landscape(delta) {
   scenes.forEach((el, i) => el.classList.toggle('active', scene === i))
   $('.index span').textContent = String(scene + 1).padStart(2, '0')
   $('.index b').style.setProperty('--position', 100 * scene + '%')
-  updateSky()
 }
-$('#prev').onclick = () => landscape(-1)
-$('#next').onclick = () => landscape(1)
-let swipe
-hero.addEventListener(
-  'touchstart',
-  (e) => {
-    swipe =
-      e.touches.length === 1 && !e.target.closest('a,button') && e.touches[0].clientX > 24
-        ? e.touches[0]
-        : null
-  },
-  { passive: true },
-)
-hero.addEventListener('touchend', (e) => {
-  if (!swipe) return
-  const dx = e.changedTouches[0].clientX - swipe.clientX
-  if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(e.changedTouches[0].clientY - swipe.clientY))
-    landscape(dx > 0 ? -1 : 1)
-  swipe = null
-})
+if (hero) {
+  $('#prev').onclick = () => landscape(-1)
+  $('#next').onclick = () => landscape(1)
+  let swipe
+  hero.addEventListener(
+    'touchstart',
+    (e) => {
+      swipe =
+        e.touches.length === 1 && !e.target.closest('a,button') && e.touches[0].clientX > 24
+          ? e.touches[0]
+          : null
+    },
+    { passive: true },
+  )
+  hero.addEventListener('touchend', (e) => {
+    if (!swipe) return
+    const dx = e.changedTouches[0].clientX - swipe.clientX
+    if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(e.changedTouches[0].clientY - swipe.clientY))
+      landscape(dx > 0 ? -1 : 1)
+    swipe = null
+  })
+}
+if ($('.screen')) $('.screen').onclick = () => $('#view').showModal()
 all('[data-theme]').forEach(
   (button) =>
     (button.onclick = () => {
+      document.body.classList.toggle('night', button.dataset.theme === 'dark')
       $('.screen').classList.toggle('dark', button.dataset.theme === 'dark')
-      all('[data-theme]').forEach((el) => el.setAttribute('aria-pressed', el === button))
+      all('[data-theme]').forEach((el) =>
+        el.setAttribute('aria-pressed', el.dataset.theme === button.dataset.theme),
+      )
     }),
 )
 let copyTimer
-$('.mail button').onclick = async () => {
-  const email = $('.mail a').textContent
-  try {
-    await navigator.clipboard.writeText(email)
-    $('.mail i.copyIcon')?.classList.replace('copyIcon', 'check')
-    $('.mail span').textContent = text('copied')
-    clearTimeout(copyTimer)
-    copyTimer = setTimeout(() => {
-      $('.mail i.check')?.classList.replace('check', 'copyIcon')
-      $('.mail span').textContent = ''
-    }, 2300)
-  } catch {
-    const range = document.createRange()
-    range.selectNodeContents($('.mail a'))
-    getSelection().removeAllRanges()
-    getSelection().addRange(range)
+if ($('.mail button'))
+  $('.mail button').onclick = async () => {
+    const email = $('.mail a').textContent
+    try {
+      await navigator.clipboard.writeText(email)
+      $('.mail i.copyIcon')?.classList.replace('copyIcon', 'check')
+      $('.mail span').textContent = text('copied')
+      clearTimeout(copyTimer)
+      copyTimer = setTimeout(() => {
+        $('.mail i.check')?.classList.replace('check', 'copyIcon')
+        $('.mail span').textContent = ''
+      }, 2300)
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents($('.mail a'))
+      getSelection().removeAllRanges()
+      getSelection().addRange(range)
+    }
   }
-}
 
-const sky = startAurora($('#sky'))
-let inHero = true
-function updateSky() {
-  sky(inHero && !reduced && !scene && !document.hidden && !dialogs.some((d) => d.open))
-}
-const modals = new MutationObserver(updateSky)
-dialogs.forEach((dialog) => modals.observe(dialog, { attributes: true, attributeFilter: ['open'] }))
-document.addEventListener('visibilitychange', updateSky)
-new IntersectionObserver(([entry]) => {
-  inHero = entry.isIntersecting
-  updateSky()
-}).observe(hero)
+if ($('#crystal'))
+  import('/assets/crystal.min.js').then(({ initCrystal }) => initCrystal($('#crystal'))).catch(() => {})
 const reveal = new IntersectionObserver(
   (entries) => {
     for (const entry of entries)
@@ -308,31 +312,25 @@ const reveal = new IntersectionObserver(
   { rootMargin: '0px 0px -7% 0px' },
 )
 all('.copy').forEach((el) => reveal.observe(el))
-const flows = all('.still,.idea-art,#contact')
+const flows = all('.still,.idea-art,.tease,.portrait,.personal')
 const stage = $('.stage'),
-  links = all('nav a')
-const sections = links.map((a) => $(a.hash))
-let active = 0,
-  pending = false
+  story = $('#story'),
+  storyText = $('.words p')
+let pending = false
 const clamp = (x) => Math.max(0, Math.min(1, x))
 function scrollFrame() {
   pending = false
   const y = scrollY,
     h = innerHeight
-  const heights = sections.map((el) => el.offsetTop)
-  const current = heights.reduce((a, t, i) => (y + h * 0.36 >= t ? i : a), 0)
-  const depth = reduced ? 0 : clamp(y / hero.offsetHeight)
+  const depth = reduced || !hero ? 0 : clamp(y / hero.offsetHeight)
   const boxes = flows.map((el) => el.getBoundingClientRect())
-  const progress = reduced ? 1 : clamp((h - stage.getBoundingClientRect().top) / (h * 0.68))
+  const progress = reduced || !stage ? 1 : clamp((h - stage.getBoundingClientRect().top) / (h * 0.68))
+  const storyProgress =
+    story && !reduced
+      ? clamp((h * 0.65 - story.getBoundingClientRect().top) / (story.offsetHeight - h * 0.06))
+      : 1
   header.classList.toggle('pinned', y > 40)
-  if (active !== current) {
-    links[active].removeAttribute('aria-current')
-    links[current].setAttribute('aria-current', 'location')
-    active = current
-  }
-  if (depth < 1) {
-    hero.style.setProperty('--lift', depth * 18 + '%')
-    hero.style.setProperty('--scale', 1 + depth * 0.09)
+  if (hero && depth < 1) {
     hero.style.setProperty('--drift', -depth * 60 + 'px')
     hero.style.setProperty('--alpha', 1 - clamp(depth * 1.9))
   }
@@ -344,6 +342,8 @@ function scrollFrame() {
         reduced ? '0%' : (clamp((h - b.top) / (b.height + h)) - 0.5) * 17 + '%',
       )
   })
+  if (storyText) storyText.style.setProperty('--read', storyProgress * 140 - 15 + '%')
+  if (!stage) return
   stage.style.setProperty('--angle', (1 - progress) ** 2 * 21 + 'deg')
   stage.style.setProperty('--distance', 1 - (1 - progress) ** 2 * 0.18)
 }
@@ -357,7 +357,7 @@ function resize() {
       innerWidth
   )
     header.classList.add('compact')
-  fitHero()
+  if (hero) fitHero()
   scrollFrame()
 }
 // Preserve the one-line lockup where possible, with two lines for longer scripts.
@@ -386,7 +386,6 @@ function setMotion() {
   button.dataset.t = reduced ? 'restore' : 'reduce'
   button.textContent = text(button.dataset.t) || 'Enable motion'
   scrollFrame()
-  updateSky()
 }
 $('#motion').onclick = () => {
   save('wayv.motion', reduced ? 'full' : 'reduced')
@@ -410,4 +409,13 @@ const chosen =
   navigator.languages.map(resolveLanguage).find(Boolean) ||
   'en'
 changeLanguage(chosen)
-initFilm({ text, setLabel, reduced: () => reduced })
+if (hero) initFilm({ text, setLabel, reduced: () => reduced })
+
+// Refresh preferences when a previous document is restored from the browser cache.
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted) return
+  menu(false)
+  setMotion()
+  const current = resolveLanguage(get('wayv.language'))
+  if (current && current !== locale) changeLanguage(current)
+})

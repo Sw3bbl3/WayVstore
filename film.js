@@ -1,9 +1,9 @@
 // A real-time, localizable short. Images, type and audio follow one 32-second timeline.
 const shots = [
-  [0, 'mist', 'line1'],
-  [5, 'dunes', 'line2'],
-  [10, 'coast', 'line3'],
-  [14, 'tide', 'line4'],
+  [0, 'vision', 'line1'],
+  [5, 'sketch', 'line2'],
+  [10, 'tide', 'line3'],
+  [14, 'light', 'line4'],
   [17, 'ripple', 'line5'],
   [22, 'aurora', 'hero'],
   [27, 'aurora', 'mark'],
