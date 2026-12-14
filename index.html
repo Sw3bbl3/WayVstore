@@ -1,126 +1,149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/assets/js/include.js"></script>
-  <script src="/assets/js/tapmood-app.js" defer></script>
-  <title>Tapmood | Workforce mood intelligence</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/images/wayv-logo.svg">
-  <meta name="description" content="Tapmood is an Apple-like B2B workforce mood platform with Supabase login, HR dashboards, seat management, and admin company controls.">
-  <meta name="theme-color" content="#9df8d1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>WayV — Surf the wave.</title>
+  <meta name="description" content="WayV is an independent technology company making computers feel more personal. Discover our vision and get a first glimpse of WaveOS Aurora.">
+  <meta name="theme-color" content="#06162c">
+  <meta property="og:title" content="WayV — Surf the wave.">
+  <meta property="og:description" content="An independent technology company making computers feel more personal.">
+  <meta property="og:url" content="https://wayvstore.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://wayvstore.com/assets/images/aurora.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://wayvstore.com/">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preload" href="assets/images/aurora.webp" media="(min-aspect-ratio: 3/4)" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="site.js"></script>
+  <noscript><style>button,.gallery,.switch{display:none!important}.actions .contactBtn{display:flex}</style></noscript>
 </head>
-<body class="tapmood-page">
-  <div id="header-include"></div>
-
-  <main class="tap-main">
-    <section class="tap-hero page-shell" id="top">
-      <div class="tap-hero-copy" data-reveal>
-        <p class="eyebrow">Tapmood for teams</p>
-        <h1 class="tap-display">Know how work feels before it becomes a retention risk.</h1>
-        <p class="tap-lead">Tapmood gives HR leaders a private, real-time pulse on culture, capacity, burnout, and belonging — with beautiful dashboards powered by Supabase.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary tap-cta" href="/dashboard.html">Open dashboard</a>
-          <a class="btn btn-secondary" href="/people.html">Manage people</a>
-        </div>
-        <div class="tap-trust-row" aria-label="Product highlights">
-          <span>SSO-ready</span><span>Role-aware</span><span>Seat-based</span><span>Realtime insights</span>
+<body>
+  <a href="#vision" class="skip" data-t="skip">Skip to content</a>
+  <header>
+    <a class="brand" href="#home" aria-label="WayV"><img src="assets/images/wayv-mark.svg" alt="" width="46" height="26"><img src="assets/images/wayv-wordmark.svg" alt="WayV" width="73" height="14"></a>
+    <nav id="links">
+      <a href="#home" aria-current="location" data-t="home">Home</a>
+      <a href="#vision" data-t="vision">Our vision</a>
+      <a href="#aurora">WaveOS Aurora</a>
+      <a class="mobile" href="#contact" data-t="contact">Get in touch</a>
+    </nav>
+    <div class="actions">
+      <button class="locale" aria-haspopup="dialog" aria-label="Language" data-label="language"><i class="globe"></i><span dir="ltr">EN</span><i class="chevron"></i></button>
+      <a class="contactBtn glass" href="#contact"><span data-t="contact">Get in touch</span><i class="external"></i></a>
+      <button class="mobile menu" aria-controls="links" aria-expanded="false" data-label="menu" aria-label="Menu"><i></i></button>
+    </div>
+  </header>
+  <main>
+    <section id="home">
+      <div class="landscapes" aria-hidden="true">
+        <div class="scene active"><picture><source media="(max-aspect-ratio: 3/4)" srcset="assets/images/portrait.webp"><img src="assets/images/aurora.webp" fetchpriority="high" alt=""></picture><canvas id="sky"></canvas></div>
+        <div class="scene"><img src="assets/images/alpine.webp" fetchpriority="low" alt=""></div>
+        <div class="scene"><img src="assets/images/ripple.webp" fetchpriority="low" alt=""></div>
+      </div>
+      <div class="hero-text">
+        <h1 data-t="hero">Surf the wave.</h1>
+        <p data-t="intro">WayV is an independent technology company making computers feel more personal.</p>
+        <button class="watch"><i class="play"></i><span data-t="film">Watch the film</span></button>
+      </div>
+      <div class="hero-base">
+        <button id="sound" aria-pressed="false"><span class="bars glass"><b></b><b></b><b></b><b></b><b></b></span><span class="sound-text" data-t="soundOff">Sound off</span></button>
+        <a class="explore" href="#vision"><span data-t="scroll">Scroll to explore</span><i class="chevron"></i></a>
+        <div class="gallery" dir="ltr">
+          <span class="index" aria-live="polite"><span>01</span><b></b>03</span>
+          <button class="circle glass" id="prev" data-label="previous" aria-label="Previous landscape"><i class="prev"></i></button>
+          <button class="circle glass" id="next" data-label="next" aria-label="Next landscape"><i class="next"></i></button>
         </div>
       </div>
-      <div class="tap-hero-device" data-reveal>
-        <div class="tap-orb tap-orb-one"></div>
-        <div class="tap-orb tap-orb-two"></div>
-        <div class="tap-device-card">
-          <div class="tap-device-top"><span></span><span></span><span></span></div>
-          <div class="mood-ring" aria-label="Mood score 84 percent"><strong>84</strong><small>Mood score</small></div>
-          <div class="spark-grid">
-            <div><b>Engagement</b><strong>91%</strong><span class="spark up"></span></div>
-            <div><b>Burnout risk</b><strong>12%</strong><span class="spark down"></span></div>
-            <div><b>Belonging</b><strong>88%</strong><span class="spark up"></span></div>
-          </div>
-          <div class="mini-feed">
-            <p><i data-lucide="heart-pulse"></i> Product sentiment improved after manager check-ins.</p>
-            <p><i data-lucide="shield-check"></i> Anonymous comments clustered by Supabase edge-safe policies.</p>
-          </div>
+    </section>
+    <section id="vision">
+      <div class="still">
+        <img src="assets/images/ripple.webp" alt="" class="water">
+        <div class="copy">
+          <span class="eyebrow" data-t="vision">Our vision</span>
+          <h2 data-t="visionTitle">What makes a computer yours?</h2>
+          <p data-t="visionBody">It’s the way you arrange your windows. The shortcuts you know by heart. The little things you’d miss on someone else’s screen.</p>
+        </div>
+      </div>
+      <div class="idea">
+        <div class="idea-art"><img src="assets/images/mist.webp" alt="" loading="lazy"><img src="assets/images/wayv-mark.svg" alt=""></div>
+        <div class="copy">
+          <h2 data-t="ideaTitle">Start with the person.</h2>
+          <p data-t="ideaBody">At WayV, designers and engineers work on the same question. How can a computer adapt to your habits, instead of asking you to change them?</p>
         </div>
       </div>
     </section>
-
-    <section class="page-shell tap-section" id="platform">
-      <div class="section-head text-center">
-        <p class="eyebrow">A complete operating system for HR</p>
-        <h2 class="section-title">Everything a people team needs to listen, act, and prove impact.</h2>
+    <section id="aurora">
+      <div class="copy">
+        <span class="eyebrow" data-t="development">In development</span>
+        <h2 dir="ltr">WaveOS <em>Aurora</em></h2>
+        <p data-t="auroraBody">Our answer begins with WaveOS Aurora, a new operating system we’re building from the ground up. Here’s a first glimpse.</p>
       </div>
-      <div class="tap-feature-grid">
-        <article><i data-lucide="activity"></i><h3>Live culture pulse</h3><p>See mood trends, at-risk teams, participation, and comment themes in one calm command center.</p></article>
-        <article><i data-lucide="users-round"></i><h3>People & seats</h3><p>Add employees, assign departments, monitor seat usage, and keep licensing clean as teams grow.</p></article>
-        <article><i data-lucide="building-2"></i><h3>Company admin</h3><p>Platform admins can create companies, edit plans, review seats, and jump between tenant views.</p></article>
-        <article><i data-lucide="lock-keyhole"></i><h3>Supabase auth</h3><p>Email login, session persistence, role routing, and database-backed demo data with graceful fallback.</p></article>
+      <div class="switch">
+        <button aria-pressed="true" data-theme="light"><i class="sun"></i><span data-t="light">Light</span></button>
+        <button aria-pressed="false" data-theme="dark"><i class="moon"></i><span data-t="dark">Dark</span></button>
+      </div>
+      <div class="stage">
+        <div class="screen" role="img" data-label="preview" aria-label="A glimpse of the WaveOS Aurora desktop">
+          <img src="assets/images/light.webp" alt="" loading="lazy" width="2160" height="1350">
+          <img src="assets/images/dark.webp" alt="" loading="lazy" width="2160" height="1350">
+        </div>
       </div>
     </section>
-
-    <section class="page-shell tap-app-shell" id="app" aria-label="Tapmood application">
-      <aside class="tap-sidebar">
-        <div class="tap-brand-mark"><span>t</span><div><strong>tapmood</strong><small id="session-subtitle">Demo workspace</small></div></div>
-        <nav class="tap-tabs" aria-label="Dashboard sections">
-          <button class="active" data-view="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</button>
-          <button data-view="people"><i data-lucide="user-plus"></i> People & seats</button>
-          <button data-view="settings"><i data-lucide="settings"></i> Settings</button>
-          <button data-view="admin"><i data-lucide="crown"></i> Admin</button>
-        </nav>
-        <button class="btn btn-secondary tap-logout" id="logout-button">Sign out</button>
-      </aside>
-
-      <section class="tap-panel">
-        <div class="tap-login-card" id="login-card">
-          <p class="eyebrow">Secure login</p>
-          <h2>Connect to Tapmood</h2>
-          <p>Use Supabase email/password auth when configured. For this static demo, try <strong>hr@tapmood.app</strong> or <strong>admin@tapmood.app</strong> with any password.</p>
-          <form id="login-form" class="tap-form">
-            <label>Email<input type="email" id="email" value="hr@tapmood.app" required></label>
-            <label>Password<input type="password" id="password" value="tapmood-demo" required></label>
-            <button class="btn btn-primary" type="submit">Log in</button>
-          </form>
-          <p class="tap-status" id="auth-status"></p>
+    <section id="contact">
+      <div class="copy">
+        <h2 data-t="hello">Let’s talk.</h2>
+        <div class="mail"><a href="mailto:wayv@muse.ai" dir="ltr">wayv@muse.ai<i class="external"></i></a>
+          <button class="circle glass" aria-label="Copy email address" data-label="copy"><i class="copyIcon"></i></button>
+          <span role="status"></span>
         </div>
-
-        <div class="tap-workspace hidden" id="workspace">
-          <header class="tap-workspace-head">
-            <div><p class="eyebrow" id="role-label">HR dashboard</p><h2 id="workspace-title">Good morning, People team.</h2></div>
-            <button class="btn btn-primary" id="sync-button"><i data-lucide="refresh-cw"></i> Sync Supabase</button>
-          </header>
-
-          <div class="tap-view" data-view-panel="dashboard">
-            <div class="metric-grid" id="metric-grid"></div>
-            <div class="insight-grid">
-              <article class="glass-card wide"><h3>Team mood map</h3><div class="bar-list" id="team-bars"></div></article>
-              <article class="glass-card"><h3>Actions</h3><ul id="action-list" class="action-list"></ul></article>
-            </div>
-          </div>
-
-          <div class="tap-view hidden" data-view-panel="people">
-            <div class="split-grid">
-              <article class="glass-card"><h3>Add a person</h3><form id="person-form" class="tap-form compact"><input id="person-name" placeholder="Name" required><input id="person-email" type="email" placeholder="Email" required><input id="person-team" placeholder="Team" required><button class="btn btn-primary" type="submit">Add seat</button></form></article>
-              <article class="glass-card"><h3>Seat usage</h3><div class="seat-meter"><span id="seat-meter-fill"></span></div><p id="seat-copy"></p></article>
-            </div>
-            <div class="people-table" id="people-table"></div>
-          </div>
-
-          <div class="tap-view hidden" data-view-panel="settings">
-            <div class="settings-grid"><article class="glass-card"><h3>Workspace settings</h3><label>Company name<input id="company-name"></label><label>Plan<select id="company-plan"><option>Growth</option><option>Scale</option><option>Enterprise</option></select></label><button class="btn btn-primary" id="save-settings">Save settings</button></article><article class="glass-card"><h3>Data connection</h3><p id="connection-copy"></p><code>window.TAPMOOD_SUPABASE_URL<br>window.TAPMOOD_SUPABASE_ANON_KEY</code></article></div>
-          </div>
-
-          <div class="tap-view hidden" data-view-panel="admin">
-            <div class="split-grid"><article class="glass-card"><h3>Create company</h3><form id="company-form" class="tap-form compact"><input id="new-company" placeholder="Company name" required><input id="new-seats" type="number" min="1" value="50" required><button class="btn btn-primary" type="submit">Create</button></form></article><article class="glass-card"><h3>Platform overview</h3><div id="admin-metrics" class="admin-metrics"></div></article></div>
-            <div class="people-table" id="company-table"></div>
-          </div>
-        </div>
-      </section>
+      </div>
     </section>
   </main>
-
-  <div id="footer-include"></div>
+  <footer>
+    <a href="#home" class="brand"><img src="assets/images/wayv-mark.svg" alt="WayV" width="40" height="23"></a>
+    <small dir="ltr">© 2026 WayV</small>
+    <a href="legal/pp.txt" target="_blank" rel="noopener" hreflang="en" data-t="privacy">Privacy</a>
+    <a href="legal/terms.txt" target="_blank" rel="noopener" hreflang="en" data-t="terms">Terms</a>
+    <button id="creditsBtn" data-t="credits">Credits</button>
+    <button id="motion" data-t="reduce">Reduce motion</button>
+    <a href="#home" class="back"><span data-t="back">Back to top</span><i class="up"></i></a>
+  </footer>
+  <dialog id="languages" aria-labelledby="langTitle">
+    <div class="head"><h2 id="langTitle" data-t="language">Language</h2><button class="circle close" aria-label="Close" data-label="close"><i class="x"></i></button></div>
+    <label class="search"><i></i><input type="search" id="query" autocomplete="off" data-label="find" aria-label="Find a language" placeholder="Find a language"></label>
+    <div id="langList"></div>
+    <a class="more" href="https://translate.google.com/?sl=en&amp;tl=fr&amp;op=websites&amp;text=https%3A%2F%2Fwayvstore.com%2F" target="_blank" rel="noopener noreferrer"><span data-t="more">More languages on Google Translate</span><i class="external"></i></a>
+  </dialog>
+  <dialog id="credits" aria-labelledby="creditTitle">
+    <div class="head"><h2 id="creditTitle" data-t="credits">Credits</h2><button class="circle close" aria-label="Close" data-label="close"><i class="x"></i></button></div>
+    <div class="notes" dir="ltr">
+      <p>WayV · WaveOS Aurora · <a href="assets/images/LICENSE-WaveOS.txt">WayV SVG</a></p>
+      <p><a href="assets/fonts/LICENSE-Inter.txt">Inter</a> · <a href="assets/icons/LICENSE.txt">Lucide</a></p>
+      <p>Unsplash</p>
+      <a href="https://unsplash.com/photos/Q3KvkJIjobU">Tide — Jonatan Lindemann</a>
+      <a href="https://unsplash.com/photos/-AWrejg-P00">Mist — Jacob Padilla</a>
+      <a href="https://unsplash.com/photos/uBst6NH7l9c">Dunes — NIR HIMI</a>
+      <a href="https://unsplash.com/photos/6ArTTluciuA">Ripple — Matt Hardy</a>
+      <a href="https://unsplash.com/photos/JSv9uK-9ZUg">Coast — Thomas Marban</a>
+      <a href="https://unsplash.com/photos/apOITC06BMs">Alpine — Daniel Gomez</a>
+    </div>
+  </dialog>
+  <audio id="music" src="assets/wayv.m4a" preload="none" loop></audio>
+  <dialog id="film" aria-label="WayV" dir="ltr">
+    <div class="reel" aria-hidden="true"></div>
+    <div id="caption" aria-live="polite" dir="auto"></div>
+    <button class="circle glass close" data-label="close" aria-label="Close"><i class="x"></i></button>
+    <div class="transport">
+      <button id="toggle" data-label="pause" aria-label="Pause"><i class="pause"></i></button>
+      <output id="time">0:00</output>
+      <input type="range" id="position" min="0" max="32" step="0.05" value="0" aria-label="Playback position" data-label="seek">
+      <span>0:32</span>
+      <button id="mute" data-label="soundOff" aria-label="Sound off"><i class="vol"></i></button>
+    </div>
+  </dialog>
 </body>
 </html>
