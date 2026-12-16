@@ -1,139 +1,129 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr-CA">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>WayV — Your computer. Your way.</title>
-  <meta name="description" content="WayV is an independent technology company making computers feel more personal.">
-  <meta name="theme-color" content="#03050b">
-  <meta property="og:title" content="WayV — Your computer. Your way.">
-  <meta property="og:description" content="WayV is an independent technology company making computers feel more personal.">
+  <title>WayV Devis — Soumissions pour l’entretien ménager</title>
+  <meta name="description" content="Essayez un exemple de soumission pour le ménage résidentiel et téléchargez la fiche bilingue gratuite de WayV.">
+  <meta name="theme-color" content="#041820">
+  <meta property="og:title" content="WayV Devis — Soumissions pour l’entretien ménager">
+  <meta property="og:description" content="Essayez un exemple de soumission pour le ménage résidentiel et téléchargez la fiche bilingue gratuite de WayV.">
   <meta property="og:url" content="https://wayvstore.com/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://wayvstore.com/assets/images/notebook.webp">
+  <meta property="og:image" content="https://wayvstore.com/assets/images/glacier.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://wayvstore.com/">
+  <link rel="alternate" hreflang="fr-CA" href="https://wayvstore.com/?lang=fr">
+  <link rel="alternate" hreflang="en-CA" href="https://wayvstore.com/?lang=en">
   <link rel="icon" href="/favicon.svg">
-  <link rel="preload" href="/assets/images/notebook.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="/assets/images/glacier.webp" as="image" fetchpriority="high">
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/style.css?v=4">
-  <link rel="stylesheet" href="/pages.css">
-  <link rel="stylesheet" href="/home.css?v=4">
+  <link rel="stylesheet" href="/pilot.css?v=1">
   <link rel="stylesheet" href="/transition.css">
   <script type="module" src="/transition.js?v=4"></script>
-  <script type="module" src="/site.js?v=4"></script>
-  <noscript><style>button,.palette,.switch{display:none!important}.actions .contactBtn{display:flex}</style></noscript>
+  <script type="module" src="/site.js?v=pilot1"></script>
+  <noscript><style>#extras input,#changeExample,.selects{display:none!important}#extras label:last-child{display:none}button,.palette,.switch{display:none!important}.actions .contactBtn{display:flex}</style></noscript>
 </head>
-<body data-page="home" id="top">
-  <a href="#content" class="skip" data-t="skip">Skip to content</a>
+<body data-page="pilot" id="top">
+  <a href="#content" class="skip" data-t="skip">Aller au contenu</a>
   <header>
     <a class="brand" href="/" aria-label="WayV"><img src="/assets/images/wayv-mark.svg" alt="" width="46" height="26"><img src="/assets/images/wayv-wordmark.svg" alt="WayV" width="73" height="14"></a>
     <nav id="links">
-      <a aria-current="page" href="/" data-t="home">Home</a>
-      <a href="/vision/" data-t="vision">Our vision</a>
-      <a href="/aurora/">WaveOS Aurora</a>
-      <a class="mobile" href="/contact/" data-t="contact">Get in touch</a>
+      <a href="#devis">WayV Devis</a>
+      <a href="#presence">WayV Présence</a>
+      <a href="#participate" data-en="Research">Participer</a>
+      <a class="mobile" href="/contact/" data-t="contact">Nous joindre</a>
     </nav>
     <div class="actions">
-      <button class="locale" aria-haspopup="dialog" aria-label="Language" data-label="language"><i class="globe"></i><span dir="ltr">EN</span><i class="chevron"></i></button>
-      <a class="contactBtn glass" href="/contact/"><span data-t="contact">Get in touch</span><i class="external"></i></a>
+      <button class="locale" aria-label="Switch to English"><i class="globe"></i><span dir="ltr">EN</span></button>
+      <a class="contactBtn glass" href="/contact/"><span data-t="contact">Nous joindre</span><i class="external"></i></a>
       <button class="mobile menu" aria-controls="links" aria-expanded="false" data-label="menu" aria-label="Menu"><i></i></button>
     </div>
   </header>
   <main id="content" tabindex="-1">
-    <section id="home" aria-labelledby="headline">
+    <section id="devis" aria-labelledby="headline">
       <div class="opening">
         <div class="statement">
-          <h1 id="headline"><span data-t="first">Your computer.</span> <span data-t="last">Your way.</span></h1>
-          <p data-t="intro">WayV is an independent technology company making computers feel more personal.</p>
-          <div class="destinations">
-            <a class="jump" href="/aurora/"><bdi>WaveOS Aurora</bdi><i class="next"></i></a>
-            <a class="vision-link" href="/vision/"><span data-t="vision">Our vision</span><i class="next"></i></a>
+          <p class="kicker" data-en="Residential cleaning">Entretien ménager résidentiel</p>
+          <h1 id="headline"><span data-en="One estimate.">Une soumission.</span> <span data-en="Two clear prices.">Deux prix clairs.</span></h1>
+          <p class="lead" data-en="WayV Devis is a bilingual Excel template for cleaning estimates. Add a one-time extra and see what your customer pays on each visit.">WayV Devis est un modèle Excel bilingue pour vos soumissions. Ajoutez un extra ponctuel et comparez le prix des visites.</p>
+          <div class="links">
+            <a class="primary" href="/guides/premiere-visite.pdf"><span data-en="Free worksheet">Fiche gratuite</span><small>PDF</small><i class="external"></i></a>
+            <a class="textlink" href="#participate"><span data-en="Give feedback">Donner mon avis</span><i class="next"></i></a>
           </div>
         </div>
-        <figure class="showcase">
-          <div class="hardware" dir="ltr">
-            <img class="notebook" src="/assets/images/notebook.webp" width="1586" height="992" fetchpriority="high" alt="WaveOS Aurora">
-            <div class="projection" aria-hidden="true">
-              <div class="desktop">
-                <img class="paper" src="/assets/images/glow.webp" alt="">
-                <img class="paper" src="/assets/images/ember.webp" fetchpriority="low" alt="">
-                <img class="paper" src="/assets/images/glacier.webp" fetchpriority="low" alt="">
-                <div class="system-bar">
-                  <div><img src="/assets/images/wayv-mark.svg" alt="">Aurora</div>
-                  <div>9:41</div>
-                  <div><i class="wifi"></i><i class="volume"></i><i class="charge"></i></div>
-                </div>
-                <div class="dock">
-                  <img src="/assets/desktop/files.svg" alt="">
-                  <img src="/assets/desktop/nebula.svg" alt="">
-                  <img src="/assets/desktop/lens.svg" alt="">
-                  <img src="/assets/desktop/notes.svg" alt="">
-                  <img src="/assets/desktop/paint.svg" alt="">
-                  <img src="/assets/desktop/clock.svg" alt="">
-                  <img src="/assets/desktop/settings.svg" alt="">
-                  <img src="/assets/desktop/trash.svg" alt="">
-                </div>
-              </div>
-            </div>
+        <div class="sheet" role="group" aria-labelledby="sampleTitle">
+          <div class="sheetHead">
+            <span id="sampleTitle"><img src="/assets/images/wayv-mark.svg" width="34" height="19" alt="">WayV Devis</span>
+            <span class="sample" data-en="Sample">Exemple</span>
           </div>
-          <figcaption>
-            <div class="palette" role="group" data-label="wallpaper" aria-label="Wallpaper" dir="ltr">
-              <button data-paper="glow" aria-pressed="true" aria-label="Glow" title="Glow"><img alt="" src="/assets/images/glow.webp"></button>
-              <button data-paper="ember" aria-pressed="false" aria-label="Ember" title="Ember"><img alt="" src="/assets/images/ember.webp" fetchpriority="low"></button>
-              <button data-paper="glacier" aria-pressed="false" aria-label="Glacier" title="Glacier"><img alt="" src="/assets/images/glacier.webp" fetchpriority="low"></button>
-            </div>
-            <button class="inspect" aria-haspopup="dialog"><i class="expand"></i><span data-t="concept">Interface concept</span></button>
-          </figcaption>
-        </figure>
-      </div>
-      <a href="#discover" class="down"><i></i><span data-t="scroll">Scroll to explore</span></a>
-    </section>
-    <section id="discover" class="studio">
-      <img class="far" src="/assets/images/studio.webp" width="1860" height="846" alt="" loading="lazy">
-      <div class="copy">
-        <h2 data-t="ideaTitle">Start with the person.</h2>
-        <p data-t="ideaBody">At WayV, designers and engineers work on the same question. How can a computer adapt to your habits, instead of asking you to change them?</p>
-        <a class="jump" href="/vision/"><span data-t="vision">Our vision</span><i class="next"></i></a>
+          <div class="line regular"><span data-en="Standard clean">Entretien régulier</span><strong data-en="$140">140 $</strong></div>
+          <fieldset id="extras">
+            <legend data-en="First visit only">Première visite seulement</legend>
+            <label><input type="checkbox" value="30" checked autocomplete="off"><span data-en="Oven interior">Intérieur du four</span><strong data-en="+ $30">+ 30 $</strong></label>
+            <label><input type="checkbox" value="25" autocomplete="off"><span data-en="Fridge interior">Intérieur du frigo</span><strong data-en="+ $25">+ 25 $</strong></label>
+          </fieldset>
+          <div class="amounts" aria-live="polite" aria-atomic="true">
+            <div><span data-en="First visit">Première visite</span><strong id="first">170 $</strong></div>
+            <div><span data-en="Each repeat">Visites suivantes</span><strong data-en="$140">140 $</strong></div>
+          </div>
+          <div class="fine"><span data-en="Sample prices in CAD before tax.">Prix fictifs en $ CA, avant taxes.</span><button id="reset" type="button" data-en="Reset">Réinitialiser</button></div>
+          <noscript><p>Exemple fixe. Activez JavaScript pour modifier les extras.</p></noscript>
+        </div>
       </div>
     </section>
-    <section class="projects" aria-labelledby="development">
-      <div class="copy">
-        <h2 data-t="development" id="development">In development</h2>
-        <ul dir="ltr">
-          <li><a href="/aurora/">WaveOS Aurora<i class="next"></i></a></li>
-          <li>Wave</li>
-          <li>Orion</li>
-          <li>Astra</li>
-          <li>Nebula</li>
-        </ul>
-        <a class="jump" href="/contact/"><span data-t="contact">Get in touch</span><i class="external"></i></a>
+    <section class="presence" id="presence" aria-labelledby="presenceTitle">
+      <div class="pair">
+        <div class="statement">
+          <p class="kicker">WayV Présence</p>
+          <h2 id="presenceTitle" data-en="A clearer first request.">Une demande plus précise.</h2>
+          <p class="lead" data-en="A bilingual web page for your cleaning business. Try the form to see how a customer could ask for an estimate.">Une page Web bilingue pour votre entreprise d’entretien. Essayez le formulaire pour voir comment votre clientèle pourrait demander une soumission.</p>
+          <button class="textlink" id="changeExample" type="button"><span data-en="Try another example">Voir un autre exemple</span><i class="next"></i></button>
+        </div>
+        <div class="request" role="group" aria-labelledby="sampleForm">
+          <h3 id="sampleForm" data-en="Sample request">Exemple de demande</h3>
+          <div class="selects">
+            <label><span data-en="Home">Logement</span>
+              <select id="dwelling"><option data-en="Apartment">Appartement</option><option data-en="House">Maison</option><option>Condo</option></select>
+            </label>
+            <label><span data-en="Frequency">Fréquence</span>
+              <select id="frequency"><option data-en="Every two weeks">Aux deux semaines</option><option data-en="Weekly">Chaque semaine</option><option data-en="Monthly">Chaque mois</option></select>
+            </label>
+          </div>
+          <p id="preview" aria-live="polite">Bonjour, combien coûterait le ménage de mon appartement à Sherbrooke toutes les deux semaines?</p>
+          <p class="quiet" data-en="This example stays on your device. No message is sent.">Cet exemple reste sur votre appareil. Aucun message n’est envoyé.</p>
+        </div>
       </div>
     </section>
-    <dialog id="concept" aria-labelledby="conceptTitle">
-      <div class="head">
-        <h2 id="conceptTitle"><bdi>WaveOS Aurora</bdi> · <span data-t="concept">Interface concept</span></h2>
-        <button class="circle close" aria-label="Close" data-label="close"><i class="x"></i></button>
+    <section id="participate" aria-labelledby="talkTitle">
+      <div class="interview">
+        <p class="kicker" data-en="WayV research · Québec">Recherche WayV · Québec</p>
+        <h2 id="talkTitle" data-en="How do you quote a job?">Comment préparez-vous vos soumissions?</h2>
+        <p class="lead" data-en="We’re looking for residential cleaners in Québec for a 10-minute conversation. Tell us about a recent price change, in English or French. Please leave out client details.">Vous offrez des services d’entretien résidentiel au Québec? Parlez-nous d’un changement de prix récent lors d’un échange de 10 minutes en français ou en anglais. Ne communiquez aucun renseignement sur votre clientèle.</p>
+        <a class="primary" id="participateLink" href="mailto:wayv@muse.ai?subject=WayV%20Devis%20-%20Entrevue"><span data-en="Volunteer by email">Participer par courriel</span><i class="external"></i></a>
+        <p class="quiet"><span data-en="Email wayv@muse.ai using your mail app. An AI assistant may reply.">Écrivez à wayv@muse.ai dans votre application de courriel. Un assistant IA pourrait répondre.</span> <a href="/privacy/" data-t="privacy">Confidentialité</a></p>
+        <p class="quiet" data-en="Devis and Présence are pilot projects. We’re not taking orders.">Devis et Présence sont en phase d’essai. Nous ne prenons pas de commandes.</p>
       </div>
-      <div class="detail" dir="ltr" aria-hidden="true"></div>
-    </dialog>
+    </section>
   </main>
   <footer>
     <a href="/" class="brand"><img src="/assets/images/wayv-mark.svg" alt="WayV" width="40" height="23"></a>
     <small dir="ltr">© 2026 WayV</small>
-    <a href="/privacy/" hreflang="en" data-t="privacy">Privacy</a>
-    <a href="/terms/" hreflang="en" data-t="terms">Terms</a>
+    <a href="/technology/" data-en="WayV technology">Technologies WayV</a>
+    <a href="/privacy/" hreflang="en" data-t="privacy">Confidentialité</a>
+    <a href="/terms/" hreflang="en" data-t="terms">Conditions</a>
     <button id="cookieSettings" aria-controls="cookieNotice" aria-expanded="false" data-t="cookies">Cookie preferences</button>
     <button id="creditsBtn" data-t="credits">Credits</button>
     <button id="motion" data-t="reduce">Reduce motion</button>
-    <a href="#top" class="back"><span data-t="back">Back to top</span><i class="up"></i></a>
+    <a href="#top" class="back"><span data-t="back">Haut de la page</span><i class="up"></i></a>
   </footer>
   <section id="cookieNotice" hidden aria-labelledby="cookieTitle" aria-describedby="cookieAsk">
     <div class="cookie-panel">
       <div class="cookie-copy">
         <h2 id="cookieTitle"><i aria-hidden="true"></i><span data-t="cookies">Cookie preferences</span></h2>
-        <p id="cookieAsk"><span data-t="cookieAsk">May we use cookies to remember your language and motion settings?</span> <a href="/privacy/#cookies" hreflang="en" data-t="privacy">Privacy</a></p>
+        <p id="cookieAsk"><span data-t="cookieAsk">May we use cookies to remember your language and motion settings?</span> <a href="/privacy/#cookies" hreflang="en" data-t="privacy">Confidentialité</a></p>
       </div>
       <div class="cookie-options">
         <button id="decline" data-t="decline">Decline</button>
@@ -142,16 +132,10 @@
       <button class="dismiss" aria-label="Close" data-label="close"><i class="x"></i></button>
     </div>
   </section>
-  <dialog id="languages" aria-labelledby="langTitle">
-    <div class="head"><h2 id="langTitle" data-t="language">Language</h2><button class="circle close" aria-label="Close" data-label="close"><i class="x"></i></button></div>
-    <label class="search"><i></i><input type="search" id="query" autocomplete="off" data-label="find" aria-label="Find a language" placeholder="Find a language"></label>
-    <div id="langList"></div>
-    <a class="more" href="https://translate.google.com/?sl=en&amp;tl=fr&amp;op=websites&amp;text=https%3A%2F%2Fwayvstore.com%2F" target="_blank" rel="noopener noreferrer"><span data-t="more">More languages on Google Translate</span><i class="external"></i></a>
-  </dialog>
   <dialog id="credits" aria-labelledby="creditTitle">
     <div class="head"><h2 id="creditTitle" data-t="credits">Credits</h2><button class="circle close" aria-label="Close" data-label="close"><i class="x"></i></button></div>
     <div class="notes" dir="ltr">
-      <p>WayV · WaveOS Aurora · <a href="/assets/images/LICENSE-WaveOS.txt">WayV SVG</a></p>
+      <p>WayV · <a href="/assets/images/LICENSE-WaveOS.txt">WayV SVG</a></p>
       <p><a href="/assets/fonts/LICENSE-Inter.txt">Inter</a> · <a href="/assets/icons/LICENSE.txt">Lucide</a></p>
       <p>Unsplash</p>
       <a href="https://unsplash.com/photos/Q3KvkJIjobU">Tide — Jonatan Lindemann</a>

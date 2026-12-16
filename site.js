@@ -3,6 +3,46 @@ import { readPreferences, writePreferences, requestedMotion } from './preference
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => Array.from(document.querySelectorAll(selector))
 const root = document.documentElement
+const pilot = document.body.dataset.page === 'pilot'
+const pilotText = all('[data-en]').map(el => [el, el.textContent])
+function renderPilot(code) {
+  const english = code === 'en'
+  for (const [el, original] of pilotText) {
+    const value = english ? el.dataset.en : original
+    if (el.textContent !== value) el.textContent = value
+  }
+  const sum = all('#extras input:checked').reduce((n, box) => n + Number(box.value), 140)
+  $('#first').textContent = english ? '$' + sum : sum + ' $'
+  const home = $('#dwelling').selectedIndex
+  const interval = $('#frequency').selectedIndex
+  const extra = all('#extras input:checked').map(box => box.nextElementSibling.textContent.toLowerCase())
+  const message = english
+    ? 'Hi, how much would it cost to clean my ' + ['apartment','house','condo'][home] + ' in Sherbrooke ' + ['every two weeks','every week','every month'][interval] + '?'
+    : 'Bonjour, combien coûterait le ménage de ' + ['mon appartement','ma maison','mon condo'][home] + ' à Sherbrooke ' + ['toutes les deux semaines','chaque semaine','chaque mois'][interval] + '?'
+  const additions = !extra.length ? '' : english
+    ? ' Could you include the ' + extra.join(' and ') + ' on the first visit only?'
+    : ' Pourriez-vous inclure le nettoyage de l’' + extra.join(' et de l’') + ' à la première visite seulement?'
+  $('#preview').textContent = message + additions
+  const subject = english ? 'WayV Devis - Interview' : 'WayV Devis - Entrevue'
+  const body = english
+    ? 'Hello, I run a residential cleaning business in Québec and would like to take part in a 10-minute interview in English.'
+    : 'Bonjour, je dirige une entreprise d’entretien ménager résidentiel au Québec et je souhaite participer à une entrevue de 10 minutes en français.'
+  $('#participateLink').href = 'mailto:wayv@muse.ai?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+}
+if (pilot) {
+  all('#extras input, .selects select').forEach(control => control.onchange = () => renderPilot(locale))
+  $('#reset').onclick = () => {
+    all('#extras input').forEach(box => { box.checked = box.defaultChecked })
+    renderPilot(locale)
+  }
+  $('#changeExample').onclick = () => {
+    for (const field of all('.selects select')) {
+      field.selectedIndex = (field.selectedIndex + 1) % field.options.length
+    }
+    renderPilot(locale)
+    $('#sampleForm').scrollIntoView({ block: 'nearest' })
+  }
+}
 const preference = matchMedia('(prefers-reduced-motion: reduce)')
 let reduced = preference.matches
 const localeNames = {
@@ -111,6 +151,7 @@ $('#creditsBtn').onclick = () => $('#credits').showModal()
 // Keep each language a small, independent static resource. No third-party requests on page load.
 function resolveLanguage(value) {
   if (!value) return
+  if (pilot && !/^(en|fr)(-|$)/i.test(value)) return
   if (/^zh/i.test(value)) return /Hant|TW|HK|MO/i.test(value) ? 'zh-Hant' : 'zh-Hans'
   const code = value.split('-')[0].toLowerCase()
   if (code === 'no') return 'nb'
@@ -129,7 +170,11 @@ async function changeLanguage(code, explicit = false) {
     if (!response.ok) throw Error('Translation unavailable')
     result = await response.json()
   } catch {
-    if (explicit) query.placeholder = 'Please try again'
+    if (explicit && query) query.placeholder = 'Please try again'
+    if (explicit && pilot) {
+      const toggle = $('.locale span')
+      toggle.textContent = code === 'en' ? 'Retry' : 'Réessayer'
+    }
     return
   }
   if (request !== langReq) return
@@ -139,7 +184,7 @@ async function changeLanguage(code, explicit = false) {
     chosenLanguage = code
     saveDisplaySettings()
     const url = new URL(location.href)
-    if (url.searchParams.has('lang')) {
+    if (pilot || url.searchParams.has('lang')) {
       url.searchParams.set('lang', code)
       history.replaceState(null, '', url)
     }
@@ -151,8 +196,9 @@ async function changeLanguage(code, explicit = false) {
   root.lang = code === 'fr' ? 'fr-CA' : code === 'pt' ? 'pt-BR' : code
   root.dir = ['ar', 'fa', 'he', 'ur'].includes(code) ? 'rtl' : 'ltr'
   document.title =
-    'WayV — ' +
+    (pilot ? 'WayV ' : 'WayV — ') +
     {
+      pilot: code === 'fr' ? 'Devis — Soumissions pour l’entretien ménager' : 'Devis — Residential cleaning estimates',
       home: [words.first, words.last].join(' '),
       vision: words.vision,
       aurora: 'WaveOS Aurora',
@@ -163,8 +209,14 @@ async function changeLanguage(code, explicit = false) {
   $('.locale span').textContent = code.split('-')[0].toUpperCase()
   all('[data-t]').forEach((el) => (el.textContent = text(el.dataset.t)))
   all('[data-label]').forEach((el) => setLabel(el, el.dataset.label))
-  query.placeholder = text('find')
-  if (languages.open) languages.close()
+  if (pilot) {
+    renderPilot(code)
+    const toggle = $('.locale')
+    toggle.setAttribute('aria-label', code === 'fr' ? 'Switch to English' : 'Passer au français')
+    toggle.querySelector('span').textContent = code === 'fr' ? 'EN' : 'FR'
+  }
+  if (query) query.placeholder = text('find')
+  if (languages?.open) languages.close()
   resize()
 }
 function buildList() {
@@ -194,17 +246,21 @@ function buildList() {
 }
 $('.locale').onclick = () => {
   menu(false)
+  if (pilot) {
+    changeLanguage(locale === 'fr' ? 'en' : 'fr', true)
+    return
+  }
   query.value = ''
   buildList()
   languages.showModal()
   list.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
   if (matchMedia('(pointer:fine)').matches) query.focus()
 }
-query.oninput = () => {
+if (query) query.oninput = () => {
   for (const option of list.children)
     option.hidden = !option.dataset.search.includes(normalize(query.value.trim()))
 }
-query.onkeydown = (event) => {
+if (query) query.onkeydown = (event) => {
   if (event.key === 'Enter') list.querySelector('button:not([hidden])')?.click()
 }
 function menu(open) {
@@ -368,7 +424,7 @@ function updateLinks() {
   const saved = readPreferences()
   for (const [link, original] of internalLinks) {
     const url = new URL(original, location.origin)
-    if (url.origin !== location.origin) continue
+    if (url.origin !== location.origin || url.pathname.endsWith('.pdf')) continue
     if (chosenLanguage && chosenLanguage !== saved.language) url.searchParams.set('lang', chosenLanguage)
     if (motion !== 'system' && motion !== saved.motion) url.searchParams.set('motion', motion)
     link.setAttribute('href', url.pathname + url.search + url.hash)
@@ -454,7 +510,11 @@ const chosen =
   initialLanguage ||
   resolveLanguage(readPreferences().language) ||
   navigator.languages.map(resolveLanguage).find(Boolean) ||
-  'en'
+  (pilot ? 'fr' : 'en')
+if (pilot) {
+  locale = 'fr'
+  renderPilot(locale)
+}
 updateLinks()
 changeLanguage(chosen).finally(() => showConsent(readPreferences().accepted === undefined))
 
