@@ -603,3 +603,9 @@ figcaption {
   .ask p,.film p{margin-top:16px}
 }
 @media(max-width:420px){.suggest button{padding:8px 11px;flex:1 1 35%}.film,#feedback{padding-inline:5vw}#app-survey,.vote-result{padding:19px;border-radius:20px}}
+.film-links {min-width:0}
+.follow {display:flex;gap:26px;align-items:center;margin-top:14px;justify-content:center}
+.follow a {display:inline-flex;gap:6px;align-items:center;min-height:44px;font-size:14px;font-weight:550;color:#1b4771}
+.follow a:hover {text-decoration:underline}
+.follow i {width:15px;height:15px}
+.film :focus-visible {outline-color:#0072bc}
