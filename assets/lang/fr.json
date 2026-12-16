@@ -2,7 +2,7 @@
   "home": "Accueil",
   "vision": "Notre vision",
   "contact": "Nous joindre",
-  "intro": "WayV est une entreprise technologique indépendante qui rend l’informatique plus personnelle.",
+  "intro": "WayV développe WaveOS Aurora au Québec. Notre objectif est un système sans publicité, où vous choisissez si vous utilisez l’IA.",
   "scroll": "Faites défiler pour explorer",
   "language": "Langue",
   "find": "Rechercher une langue",
@@ -35,5 +35,11 @@
   "cookies": "Préférences de témoins",
   "cookieAsk": "Pouvons-nous utiliser des témoins pour mémoriser votre choix de langue et vos préférences d’animation?",
   "accept": "Accepter",
-  "decline": "Refuser"
+  "decline": "Refuser",
+  "feedback": "Votre avis",
+  "question": "Quelle application vous est indispensable?",
+  "promptWave": "Avant de changer de système, de quelle application auriez-vous besoin? Écrivez-nous son nom et ce que vous en faites.",
+  "noticeWave": "Wave, l’assistant IA de WayV, examine les messages. Évitez les renseignements confidentiels.",
+  "contactWave": "Écrire à Wave",
+  "stageWave": "WaveOS Aurora est en développement. Aucun téléchargement public pour le moment."
 }

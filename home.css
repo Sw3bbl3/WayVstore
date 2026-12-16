@@ -562,3 +562,17 @@ figcaption {
   body:has(#cookieNotice:not([hidden])) figcaption { margin-top: 3px; padding: 0; }
   body:has(#cookieNotice:not([hidden])) .opening { gap: 11px; }
 }
+
+#feedback {
+  padding: clamp(90px,12vw,220px) 6vw;
+  background: radial-gradient(ellipse at 50% 110%,#112957,transparent 69%),#040918;
+  text-align: center;
+}
+#feedback .copy {margin: auto; max-width: 66rem}
+#feedback h2 {font-size: clamp(36px, 5.5vw, 94px); text-wrap: balance; margin-top: 20px; overflow-wrap: anywhere}
+#feedback p {margin-inline: auto; max-width: 33em; text-wrap: pretty}
+#feedback .note {font-size: clamp(14px,1.12vw,18px); color:#bdc6d7; line-height:1.55; margin-top:24px}
+.wave-mail {display:inline-flex;align-items:center;gap:.4em;margin-top:36px;max-width:100%;font-weight:550;letter-spacing:-.035em;font-size:clamp(14px,4.6vw,32px);color:var(--accent);padding:.65em .95em;border:1px solid #b3d4ff44;border-radius:3em;background:#c1ddff0a}
+.wave-mail i {width:1em;height:1em}
+.wave-mail:hover {background:#c1ddff18}
+.privacy-link {display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:4px;font-size:14px}

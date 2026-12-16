@@ -1,5 +1,5 @@
 Privacy Policy
-Last Updated: December 14, 2026
+Last Updated: December 15, 2026
 
 At WayV ("we," "us," or "our"), privacy is at the core of our product philosophy. Whether you are using WaveOS Aurora or using our applications, we are committed to protecting your personal information and being transparent about how we handle it.
 
@@ -11,7 +11,9 @@ We believe in data minimization. We only collect the data necessary to provide y
 A. Information You Provide Directly
 We collect information you provide to us voluntarily:
 
-Contact Information: If you email us (e.g., via wayv@muse.ai), we collect your email address, name, and the content of your message.
+Contact Information: If you email us (e.g., via wave-wayv@googlegroups.com), we collect your email address, name, and the content of your message.
+
+Our feedback address uses Google Groups and Gmail. The group owner can view conversations. Wave, WayV’s AI assistant, can review messages to help us answer inquiries and identify product needs. Please leave out sensitive information. Sending feedback does not subscribe you to marketing.
 
 Support Data: If you contact us for technical support regarding WaveOS or other WayV products, we collect the details required to resolve your specific issue.
 
@@ -92,7 +94,7 @@ Right to Data Portability: You can request your data in a structured, commonly u
 
 Right to Withdraw Consent: If we process data based on your consent, you can withdraw it at any time.
 
-To exercise any of these rights, please contact us at wayv@muse.ai.
+To exercise any of these rights, please contact us at wave-wayv@googlegroups.com.
 
 8. Notice to U.S. Residents (California & Others)
 This section applies to residents of California (CCPA/CPRA) and other U.S. states with consumer privacy laws.
@@ -120,4 +122,4 @@ We may update our Privacy Policy from time to time to reflect changes in our pro
 13. Contact Us
 If you have questions about this Privacy Policy or how we handle your data, please contact our Privacy Team:
 
-WayV Email: wayv@muse.ai Jurisdiction: Quebec, Canada
+WayV Email: wave-wayv@googlegroups.com Jurisdiction: Quebec, Canada

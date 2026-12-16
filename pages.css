@@ -627,3 +627,12 @@ body.night header:not(.pinned) .contactBtn {
     font-size: 16px;
   }
 }
+
+#contact .copy {min-width:0}
+#contact .mail {gap:clamp(6px,1vw,16px);max-width:100%;width:fit-content}
+#contact .mail a {font-size:clamp(14px,2.05vw,38px);gap:.3em}
+#contact .wave-explainer {font-size:clamp(16px,1.32vw,22px);line-height:1.5;max-width:29em;text-wrap:pretty}
+@media (max-width:900px) {
+  #contact .mail a {font-size:clamp(14px,4.5vw,28px)}
+  #contact .wave-explainer {margin-inline:auto}
+}

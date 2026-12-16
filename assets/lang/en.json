@@ -2,7 +2,7 @@
   "home": "Home",
   "vision": "Our vision",
   "contact": "Get in touch",
-  "intro": "WayV is an independent technology company making computers feel more personal.",
+  "intro": "We’re building WaveOS Aurora in Québec. Our goal is an ad-free desktop where you decide whether to use AI.",
   "scroll": "Scroll to explore",
   "language": "Language",
   "find": "Find a language",
@@ -35,5 +35,11 @@
   "cookies": "Cookie preferences",
   "cookieAsk": "May we use cookies to remember your language and motion settings?",
   "accept": "Accept",
-  "decline": "Decline"
+  "decline": "Decline",
+  "feedback": "Give feedback",
+  "question": "Which app would you miss?",
+  "promptWave": "What’s the one app you’d need before switching to WaveOS? Tell us its name and what you use it for.",
+  "noticeWave": "Wave, WayV’s AI assistant, reviews messages. Please leave out sensitive information.",
+  "contactWave": "Email Wave",
+  "stageWave": "WaveOS Aurora is in development. No public download is available yet."
 }
