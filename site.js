@@ -125,7 +125,7 @@ async function changeLanguage(code, explicit = false) {
   const request = ++langReq
   let result
   try {
-    const response = await fetch('/assets/lang/' + code + '.json?v=wave5')
+    const response = await fetch('/assets/lang/' + code + '.json?v=pulse1')
     if (!response.ok) throw Error('Translation unavailable')
     result = await response.json()
   } catch {
@@ -135,6 +135,15 @@ async function changeLanguage(code, explicit = false) {
   if (request !== langReq) return
   locale = code
   words = result
+  const movie = document.querySelector('#coveFilm')
+  if (movie) {
+    const language = code === 'fr' ? 'fr' : 'en'
+    const source = '/assets/films/Coves-' + language + '.mp4'
+    if (movie.getAttribute('src') !== source) {
+      movie.src = source
+      movie.poster = '/assets/films/cover-' + language + '.jpg'
+    }
+  }
   for (const link of all('[data-wave]')) {
     const fr = code === 'fr'
     const subject = fr ? 'WaveOS Aurora — Mon application indispensable' : 'WaveOS Aurora — My essential app'
@@ -159,7 +168,7 @@ async function changeLanguage(code, explicit = false) {
   document.title =
     'WayV — ' +
     {
-      home: [words.first, words.last].join(' '),
+      home: 'WaveOS Aurora · ' + [words.first, words.last].join(' '),
       vision: words.vision,
       aurora: 'WaveOS Aurora',
       contact: words.contact,

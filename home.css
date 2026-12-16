@@ -563,16 +563,43 @@ figcaption {
   body:has(#cookieNotice:not([hidden])) .opening { gap: 11px; }
 }
 
-#feedback {
-  padding: clamp(90px,12vw,220px) 6vw;
-  background: radial-gradient(ellipse at 50% 110%,#112957,transparent 69%),#040918;
-  text-align: center;
+.film,#feedback{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:6vw;align-items:center;padding:clamp(88px,9vw,192px) 7vw}
+.film{background:#eff3f9;color:#101d32}
+.film .eyebrow{color:#3e5d86}
+.film h2,#feedback h2{font-size:clamp(40px,4.7vw,88px);line-height:1.04;letter-spacing:-.058em;text-wrap:balance;overflow-wrap:anywhere}
+.film p,.ask p{font-size:clamp(17px,1.35vw,26px);line-height:1.55;margin-top:24px;color:#43536c;max-width:34em;text-wrap:pretty}
+.film .jump{background:#0c1b33;color:white}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:1.25vw;box-shadow:0 24px 56px -22px #03245166;background:#0a1627}
+#feedback{background:radial-gradient(ellipse at 0 45%,#102a52,transparent 68%),#040918;scroll-margin-top:22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8vw}
+#feedback .eyebrow{display:flex;gap:14px;align-items:center;color:#abd8ff}
+.ask p{color:#cbdaef}
+.response{width:100%;max-width:640px;justify-self:center}
+#app-survey,.vote-result{background:#111c30;border:1px solid #ffffff24;padding:clamp(23px,2.7vw,50px);border-radius:26px;box-shadow:0 20px 75px #0209174d}
+#app-survey fieldset{min-width:0;margin:0;border:0;padding:0}
+#app-survey legend,#app-survey label{font-size:16px;font-weight:550;letter-spacing:-.02em;display:block;margin:0 0 12px;padding:0}
+#app-survey input:not([hidden]),#app-survey select{color:white;font:inherit;background:#080f1e;border:1px solid #455671;border-radius:11px;min-height:51px;padding:10px 14px;width:100%;font-size:16px}
+#app-survey input::placeholder{color:#9aabc4}
+#app-survey input[aria-invalid=true]{border-color:#feac96}
+.suggest{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 25px}
+.suggest button{border-radius:24px;background:#20314c;color:#dde8fa;font-size:13px;font-weight:510;padding:9px 13px;min-height:38px}
+.suggest button:hover,.suggest button[aria-pressed=true]{background:#bedbff;color:#0e2344}
+#data-note,.fallback{font-size:14px;color:#b1c4df;line-height:1.5}
+#data-note{margin:20px 0}
+#data-note a,.wave-mail{color:#c9e3ff;text-decoration:underline;text-underline-offset:3px}
+#app-survey button[type=submit]{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;width:100%;font-size:16px;font-weight:620;letter-spacing:-.024em;background:#e4f1ff;color:#071832;border-radius:12px}
+#app-survey button[type=submit]:hover{background:white}
+#app-survey button:disabled{opacity:.55;cursor:wait}
+.vote-status:not(:empty){margin-top:15px;font-size:15px;line-height:1.5;color:#ffe0cd}
+.vote-result h3{font-size:28px;letter-spacing:-.044em;margin:15px 0}
+.vote-result i{color:#83f8d0;width:36px;height:36px}
+.vote-result p{color:#d3e4fa;line-height:1.5}
+.fallback{margin:24px 8px 0;text-align:center;overflow-wrap:anywhere}
+.fallback p{margin-top:8px;font-size:13px}
+@media(max-width:860px){
+  .film,#feedback{grid-template-columns:minmax(0,1fr);gap:32px;padding:78px 6vw}
+  .film video{border-radius:14px}
+  .film>div,.ask{max-width:640px;margin:auto;width:100%}
+  .film .eyebrow,#feedback .eyebrow{margin-bottom:18px}
+  .ask p,.film p{margin-top:16px}
 }
-#feedback .copy {margin: auto; max-width: 66rem}
-#feedback h2 {font-size: clamp(36px, 5.5vw, 94px); text-wrap: balance; margin-top: 20px; overflow-wrap: anywhere}
-#feedback p {margin-inline: auto; max-width: 33em; text-wrap: pretty}
-#feedback .note {font-size: clamp(14px,1.12vw,18px); color:#bdc6d7; line-height:1.55; margin-top:24px}
-.wave-mail {display:inline-flex;align-items:center;gap:.4em;margin-top:36px;max-width:100%;font-weight:550;letter-spacing:-.035em;font-size:clamp(14px,4.6vw,32px);color:var(--accent);padding:.65em .95em;border:1px solid #b3d4ff44;border-radius:3em;background:#c1ddff0a}
-.wave-mail i {width:1em;height:1em}
-.wave-mail:hover {background:#c1ddff18}
-.privacy-link {display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+@media(max-width:420px){.suggest button{padding:8px 11px;flex:1 1 35%}.film,#feedback{padding-inline:5vw}#app-survey,.vote-result{padding:19px;border-radius:20px}}

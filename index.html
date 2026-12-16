@@ -3,32 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>WayV — Your computer. Your way.</title>
+  <title>WayV — WaveOS Aurora · Your computer. Your way.</title>
   <meta name="description" content="We’re building WaveOS Aurora in Québec. Our goal is an ad-free desktop where you decide whether to use AI.">
   <meta name="theme-color" content="#03050b">
-  <meta property="og:title" content="WayV — Your computer. Your way.">
+  <meta property="og:title" content="WayV — WaveOS Aurora · Your computer. Your way.">
   <meta property="og:description" content="We’re building WaveOS Aurora in Québec. Our goal is an ad-free desktop where you decide whether to use AI.">
   <meta property="og:url" content="https://wayvstore.com/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://wayvstore.com/assets/images/notebook.webp">
+  <meta property="og:image" content="https://wayvstore.com/assets/brand/aurora-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WayV · WaveOS Aurora desktop concept">
+  <meta property="og:site_name" content="WayV">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://wayvstore.com/">
   <link rel="icon" href="/favicon.svg">
   <link rel="preload" href="/assets/images/notebook.webp" as="image" fetchpriority="high">
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/inter.css">
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=brand6">
   <link rel="stylesheet" href="/pages.css">
-  <link rel="stylesheet" href="/home.css?v=wave5">
+  <link rel="stylesheet" href="/home.css?v=brand6">
   <link rel="stylesheet" href="/transition.css">
   <script type="module" src="/transition.js?v=4"></script>
-  <script type="module" src="/site.js?v=wave5"></script>
+  <script type="module" src="/site.js?v=brand6"></script>
   <noscript><style>button,.palette,.switch{display:none!important}.actions .contactBtn{display:flex}</style></noscript>
+  <script type="module" src="/survey.js?v=1"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"WayV","url":"https://wayvstore.com/","logo":"https://wayvstore.com/assets/brand/wayv-badge.png","sameAs":["https://github.com/WayV-Inc"]}</script>
 </head>
 <body data-page="home" id="top">
   <a href="#content" class="skip" data-t="skip">Skip to content</a>
   <header>
-    <a class="brand" href="/" aria-label="WayV"><img src="/assets/images/wayv-mark.svg" alt="" width="46" height="26"><img src="/assets/images/wayv-wordmark.svg" alt="WayV" width="73" height="14"></a>
+    <a class="brand" href="/" aria-label="WayV"><img class="lockup" src="/assets/brand/wayv-lockup.svg" alt="WayV" width="160" height="30"></a>
     <nav id="links">
       <a aria-current="page" href="/" data-t="home">Home</a>
       <a href="/vision/" data-t="vision">Our vision</a>
@@ -49,7 +55,7 @@
           <p data-t="intro">We’re building WaveOS Aurora in Québec. Our goal is an ad-free desktop where you decide whether to use AI.</p>
           <div class="destinations">
             <a class="jump" href="/aurora/"><bdi>WaveOS Aurora</bdi><i class="next"></i></a>
-            <a class="vision-link" href="#feedback"><span data-t="feedback">Give feedback</span><i class="next"></i></a>
+            <a class="vision-link" href="#feedback"><span data-t="feedback">Suggest an app</span><i class="next"></i></a>
           </div>
         </div>
         <figure class="showcase">
@@ -90,22 +96,53 @@
       </div>
       <a href="#discover" class="down"><i></i><span data-t="scroll">Scroll to explore</span></a>
     </section>
-    <section id="discover" class="studio">
-      <img class="far" src="/assets/images/studio.webp" width="1860" height="846" alt="" loading="lazy">
-      <div class="copy">
-        <h2 data-t="ideaTitle">Start with the person.</h2>
-        <p data-t="ideaBody">At WayV, designers and engineers work on the same question. How can a computer adapt to your habits, instead of asking you to change them?</p>
-        <a class="jump" href="/vision/"><span data-t="vision">Our vision</span><i class="next"></i></a>
+    <section id="discover" class="film" aria-labelledby="film-title">
+      <div>
+        <span class="eyebrow" data-t="studioTag">Design concept · 16 seconds</span>
+        <h2 data-t="studioTitle" id="film-title">Pick up where you paused.</h2>
+        <p data-t="studioCopy">Imagine reopening a project with your windows together and a note about what comes next. See how a saved Cove could work.</p>
+        <a class="jump" href="#feedback"><span data-t="feedback">Suggest an app</span><i class="next"></i></a>
       </div>
+      <video controls playsinline preload="none" width="1600" height="900" id="coveFilm" poster="/assets/films/cover-en.jpg" src="/assets/films/Coves-en.mp4" aria-labelledby="film-title"></video>
     </section>
     <section id="feedback" aria-labelledby="question">
-      <div class="copy">
-        <span class="eyebrow" dir="ltr">WaveOS Aurora</span>
+      <div class="ask">
+        <span class="eyebrow"><img src="/assets/brand/wayv-mark-small.png" width="34" height="19" alt=""><span data-t="surveyTag">Help shape WaveOS</span></span>
         <h2 id="question" data-t="question">Which app would you miss?</h2>
-        <p data-t="promptWave">What’s the one app you’d need before switching to WaveOS? Tell us its name and what you use it for.</p>
-        <a class="wave-mail" data-wave dir="ltr" href="mailto:wave-wayv@googlegroups.com?subject=WaveOS%20Aurora">wave-wayv@googlegroups.com<i class="external"></i></a>
-        <p class="note" data-t="noticeWave">Wave, WayV’s AI assistant, reviews messages. Please leave out sensitive information.</p>
-        <a class="privacy-link" href="/privacy/" data-t="privacy">Privacy</a>
+        <p data-t="promptWave">Tell us which app you’d need before switching to WaveOS. Your answer will help us decide what to test first.</p>
+      </div>
+      <div class="response">
+        <form id="app-survey" autocomplete="off" hidden>
+          <fieldset>
+            <legend id="app-label" data-t="appName">One essential app</legend>
+            <input id="app" name="app" aria-labelledby="app-label" aria-describedby="data-note vote-status" type="text" maxlength="48" placeholder="Spotify, LibreOffice, Blender…" required>
+            <div class="suggest" dir="ltr">
+              <button type="button" data-app="Firefox" aria-pressed="false">Firefox</button>
+              <button type="button" data-app="Discord" aria-pressed="false">Discord</button>
+              <button type="button" data-app="Steam" aria-pressed="false">Steam</button>
+              <button type="button" data-app="VS Code" aria-pressed="false">VS Code</button>
+            </div>
+            <input name="company" type="text" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label for="platform" data-t="platform">Your current system (optional)</label>
+            <select name="platform" id="platform">
+              <option value="skip" data-t="skipPlatform">Choose a system</option>
+              <option value="windows">Windows</option><option value="mac">macOS</option><option value="linux">Linux</option><option value="other" data-t="otherPlatform">Other</option>
+            </select>
+            <p id="data-note"><span data-t="voteNote">No account or email required. Enter an app name only.</span> <a href="/privacy/#survey" data-t="privacy">Privacy</a></p>
+            <button type="submit"><span data-t="sendApp">Send suggestion</span><i class="next"></i></button>
+          </fieldset>
+          <div class="vote-status" id="vote-status" role="status"></div>
+        </form>
+        <div class="vote-result" tabindex="-1" hidden>
+          <i class="check"></i>
+          <h3 data-t="thanks">Thanks for helping shape WaveOS.</h3>
+          <p data-t="thanksDetail">Your suggestion was recorded. App support is still being evaluated.</p>
+        </div>
+        <div class="fallback">
+          <span data-t="byMail">Prefer email?</span>
+          <a class="wave-mail" data-wave dir="ltr" href="mailto:wave-wayv@googlegroups.com?subject=WaveOS%20Aurora">wave-wayv@googlegroups.com</a>
+          <p data-t="noticeWave">Wave, WayV’s AI assistant, reviews messages. Please leave out sensitive information.</p>
+        </div>
       </div>
     </section>
     <dialog id="concept" aria-labelledby="conceptTitle">
@@ -117,7 +154,7 @@
     </dialog>
   </main>
   <footer>
-    <a href="/" class="brand"><img src="/assets/images/wayv-mark.svg" alt="WayV" width="40" height="23"></a>
+    <a href="/" class="brand"><img src="/assets/brand/wayv-mark-small.svg" alt="WayV" width="40" height="23"></a>
     <small dir="ltr">© 2026 WayV</small>
     <a href="/privacy/" hreflang="en" data-t="privacy">Privacy</a>
     <a href="/terms/" hreflang="en" data-t="terms">Terms</a>

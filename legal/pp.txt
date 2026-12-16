@@ -15,6 +15,8 @@ Contact Information: If you email us (e.g., via wave-wayv@googlegroups.com), we 
 
 Our feedback address uses Google Groups and Gmail. The group owner can view conversations. Wave, WayV’s AI assistant, can review messages to help us answer inquiries and identify product needs. Please leave out sensitive information. Sending feedback does not subscribe you to marketing.
 
+When you submit an app suggestion, we use Supabase to store the app name, optional operating system, language group, campaign category, submission time and a random submission reference in a Canadian database. Wave, our AI assistant, may review suggestions to plan compatibility tests. No email address or account is required. Please do not include personal details. The website sends the form only when you submit it. Infrastructure providers may process connection details, including your IP address, in operational logs. Contact us about removing a response with its approximate time and app name.
+
 Support Data: If you contact us for technical support regarding WaveOS or other WayV products, we collect the details required to resolve your specific issue.
 
 B. Information Collected Automatically
