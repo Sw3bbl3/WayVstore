@@ -125,7 +125,7 @@ async function changeLanguage(code, explicit = false) {
   const request = ++langReq
   let result
   try {
-    const response = await fetch('/assets/lang/' + code + '.json?v=pulse1')
+    const response = await fetch('/assets/lang/' + code + '.json?v=pulse2')
     if (!response.ok) throw Error('Translation unavailable')
     result = await response.json()
   } catch {

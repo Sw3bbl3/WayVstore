@@ -1,6 +1,6 @@
 // Public Supabase key. The visitor role can submit one suggestion and cannot read responses.
 const endpoint = 'https://abdkqojsuehsbeykiuok.supabase.co/rest/v1/app_votes'
-const publishable = 'sb_publishable_1uqbwreD30TJMhZR0Mg0EA__JX7qnQn'
+import {campaign, countLoad, publishable} from '/campaign.js'
 const section = document.getElementById('feedback')
 const form = section.querySelector('form')
 const app = form.elements.app
@@ -11,8 +11,6 @@ const status = section.querySelector('.vote-status')
 const suggestions = [...form.querySelectorAll('[data-app]')]
 const lang = () => document.documentElement.lang.slice(0,2)
 const text = (en,fr) => lang()==='fr' ? fr : en
-const channel = new URLSearchParams(location.search).get('via')
-const known = ['github','bluesky','reddit','mastodon','video','social','newsletter']
 let pending = false
 let previous = ''
 let id = ''
@@ -34,7 +32,7 @@ form.addEventListener('submit', async e=>{
     app.focus()
     return
   }
-  const record={app_name:name,platform:platform.value,locale:['fr','en'].includes(lang())?lang():'other',channel:known.includes(channel)?channel:'direct'}
+  const record={app_name:name,platform:platform.value,locale:['fr','en'].includes(lang())?lang():'other',channel:campaign}
   const payload=JSON.stringify(record)
   if(previous!==payload){previous=payload;id=crypto.randomUUID()}
   pending=true
@@ -56,3 +54,7 @@ form.addEventListener('submit', async e=>{
     clearTimeout(timer);pending=false;form.querySelector('fieldset').disabled=false;send.removeAttribute('aria-busy')
   }
 })
+
+const link = document.querySelector('[data-switch]')
+if(link)link.href='/switch-check/?via='+campaign+'&from=home'
+countLoad()

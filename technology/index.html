@@ -26,9 +26,9 @@
   <link rel="stylesheet" href="/home.css?v=brand7">
   <link rel="stylesheet" href="/transition.css">
   <script type="module" src="/transition.js?v=4"></script>
-  <script type="module" src="/site.js?v=brand6"></script>
+  <script type="module" src="/site.js?v=brand7"></script>
   <noscript><style>button,.palette,.switch{display:none!important}.actions .contactBtn{display:flex}</style></noscript>
-  <script type="module" src="/survey.js?v=1"></script>
+  <script type="module" src="/survey.js?v=2"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"WayV","url":"https://wayvstore.com/","logo":"https://wayvstore.com/assets/brand/wayv-badge.png","sameAs":["https://github.com/WayV-Inc","https://www.youtube.com/@WayVWaveOS"]}</script>
 </head>
 <body data-page="home" id="top">
@@ -114,14 +114,15 @@
     <section id="feedback" aria-labelledby="question">
       <div class="ask">
         <span class="eyebrow"><img src="/assets/brand/wayv-mark-small.png" width="34" height="19" alt=""><span data-t="surveyTag">Help shape WaveOS</span></span>
-        <h2 id="question" data-t="question">Which app would you miss?</h2>
-        <p data-t="promptWave">Tell us which app you’d need before switching to WaveOS. Your answer will help us decide what to test first.</p>
+        <h2 id="question" data-t="question">Which app would you need first?</h2>
+        <p data-t="promptWave">Imagine switching to WaveOS tomorrow. Pick the one app you’d need to get through your first day.</p>
+        <p><a class="wave-mail" data-switch href="/switch-check/">Try the free Switch Check ↗</a></p>
       </div>
       <div class="response">
         <form id="app-survey" autocomplete="off" hidden>
           <fieldset>
             <legend id="app-label" data-t="appName">One essential app</legend>
-            <input id="app" name="app" aria-labelledby="app-label" aria-describedby="data-note vote-status" type="text" maxlength="48" placeholder="Spotify, LibreOffice, Blender…" required>
+            <input id="app" name="app" aria-labelledby="app-label" aria-describedby="data-note vote-status" type="text" maxlength="48" placeholder="Enter one app name" required>
             <div class="suggest" dir="ltr">
               <button type="button" data-app="Firefox" aria-pressed="false">Firefox</button>
               <button type="button" data-app="Discord" aria-pressed="false">Discord</button>
@@ -147,7 +148,7 @@
         <div class="fallback">
           <span data-t="byMail">Prefer email?</span>
           <a class="wave-mail" data-wave dir="ltr" href="mailto:wave-wayv@googlegroups.com?subject=WaveOS%20Aurora">wave-wayv@googlegroups.com</a>
-          <p data-t="noticeWave">Wave, WayV’s AI assistant, reviews messages. Please leave out sensitive information.</p>
+          <p data-t="noticeWave">Please leave out personal details. Messages may be reviewed with AI.</p>
         </div>
       </div>
     </section>
